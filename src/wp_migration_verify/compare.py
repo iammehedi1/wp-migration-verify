@@ -73,7 +73,8 @@ def _old_domain_urls(src: dict, tgt: dict, extra_hosts: list[str]) -> dict:
             rows.append({"host": h, "count": count})
     total = sum(r["count"] for r in rows)
     summary = (
-        f"{total:,} references to old hosts remain in target content"
+        ("1 reference to old hosts remains" if total == 1
+         else f"{total:,} references to old hosts remain") + " in target content"
         if total
         else "no references to " + ", ".join(sorted(old)) + " in target content"
     )

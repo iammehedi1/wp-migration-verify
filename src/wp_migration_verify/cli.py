@@ -41,7 +41,7 @@ def render_text(report: dict) -> str:
             lines += [f"       missing  {p}" for p in c["missing"]]
             lines += [f"       changed  {m['path']}  size {m['source_size']:,} -> {m['target_size']:,}" for m in c["changed"]]
         elif c["id"] == "old_domain_urls":
-            lines += [f"       {r['host']:<36} {r['count']:>5,} references" for r in c["rows"]]
+            lines += [f"       {r['host']:<36} {r['count']:>5,} reference{'' if r['count'] == 1 else 's'}" for r in c["rows"]]
     t = report["totals"]
     lines += ["", f"{t['pass']} passed, {t['fail']} failed, {t['skipped']} skipped"]
     return "\n".join(lines) + "\n"
