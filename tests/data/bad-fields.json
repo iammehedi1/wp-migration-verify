@@ -1,0 +1,5 @@
+{"schema": "wp-migration-verify/manifest", "schema_version": 1,
+ "site": {"home_url": "not-a-url"},
+ "content_counts": {"post": -1, "page": true},
+ "media": [{"path": "a.jpg", "sha256": "xyz", "size": 1}, {"path": "a.jpg", "sha256": "xyz", "size": 1}],
+ "url_hosts": {}}

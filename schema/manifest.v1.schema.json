@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iammehedi1.github.io/wp-migration-verify/schema/manifest.v1.schema.json",
+  "title": "wp-migration-verify manifest, version 1",
+  "description": "Inventory snapshot of one WordPress site. The CLI enforces these rules itself (stdlib only); this file documents them.",
+  "type": "object",
+  "required": ["schema", "schema_version", "site", "content_counts", "media", "url_hosts", "woocommerce"],
+  "properties": {
+    "schema": {"const": "wp-migration-verify/manifest"},
+    "schema_version": {"const": 1},
+    "generated_at": {"type": "string", "description": "ISO 8601 UTC time of export. Informational."},
+    "generator": {"type": "string", "description": "What produced the file. Informational."},
+    "site": {
+      "type": "object",
+      "required": ["home_url"],
+      "properties": {
+        "home_url": {"type": "string", "format": "uri", "description": "Absolute URL; its host is the old domain when this is the source."},
+        "name": {"type": "string"}
+      }
+    },
+    "content_counts": {
+      "type": "object",
+      "description": "Post type -> number of rows. The bundled exporter leaves out revisions and auto-drafts.",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "media": {
+      "type": "array",
+      "description": "Files under wp-content/uploads. Paths are unique and relative to the uploads directory.",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "size"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "url_hosts": {
+      "type": "object",
+      "description": "Lowercase host -> number of absolute URLs to that host found in post content and excerpts, postmeta and options (GUIDs are not scanned).",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "woocommerce": {
+      "description": "null when WooCommerce is not installed.",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["order_counts"],
+          "properties": {
+            "order_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}

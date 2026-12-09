@@ -1,0 +1,3 @@
+{"schema": "wp-migration-verify/manifest", "schema_version": 1,
+ "site": {"home_url": "https://empty.example.com"},
+ "content_counts": {}, "media": [], "url_hosts": {}, "woocommerce": null}
