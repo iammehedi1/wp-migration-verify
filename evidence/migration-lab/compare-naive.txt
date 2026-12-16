@@ -1,0 +1,24 @@
+wp-migration-verify compare: DIFFERENCES FOUND (exit 1)
+source  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source.json  http://old-shop.example.test  sha256:5d45ffc1f7d7
+target  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-naive.json  http://www.new-shop.example.test  sha256:2ec7380f4832
+
+[PASS] Site URLs (home, siteurl): home moved old-shop.example.test to www.new-shop.example.test; siteurl consistent
+[PASS] Critical settings: all 11 settings match
+[PASS] Tables, engines, charsets: all 53 tables present with the same engine and collation
+[PASS] Table row counts: all 53 tables have the same row count
+[PASS] Content counts: all 6 content types match (59 items)
+[FAIL] Serialized PHP values: 3 values broken by the migration (_wpmv_map_settings, theme_mods_ipsum, wpmv_demo_settings); WordPress reads each as false
+       options.option_value theme_mods_ipsum #359: string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)
+       options.option_value wpmv_demo_settings #358: string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)
+       postmeta.meta_value _wpmv_map_settings #42: string declares 33 bytes but the closing quote is not there; the text runs 37 bytes (+4)
+[PASS] Double-encoded UTF-8: no double-encoded UTF-8 found
+[PASS] Old-domain references: no references to old-shop.example.test in target content (all encodings)
+[PASS] Uploads: all 57 source files present (361,310 bytes); sizes match, 57 checksums compared
+[PASS] WooCommerce orders: all 6 order statuses match (23 orders)
+[PASS] WooCommerce order storage (HPOS): both sides use HPOS with sync; order tables consistent
+[PASS] WooCommerce subscriptions: all 3 subscription statuses match (5)
+[PASS] Users and roles: all 12 users and 4 roles match
+[PASS] WP-Cron events: all 16 recurring hooks scheduled
+[PASS] Plugins and theme: all 1 active plugins and the theme match
+
+14 passed, 0 warnings, 1 failed, 0 skipped

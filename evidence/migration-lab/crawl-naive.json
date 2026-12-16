@@ -1,0 +1,1023 @@
+{
+  "checks": [
+    {
+      "id": "crawl_status",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 34 sampled pages match",
+      "title": "HTTP status"
+    },
+    {
+      "id": "crawl_redirects",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 34 sampled pages match",
+      "title": "Redirect targets"
+    },
+    {
+      "id": "crawl_titles",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 34 sampled pages match",
+      "title": "Page titles"
+    },
+    {
+      "id": "crawl_canonical",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 34 sampled pages match",
+      "title": "Canonical URLs"
+    },
+    {
+      "id": "crawl_robots",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 34 sampled pages match",
+      "title": "Robots meta"
+    },
+    {
+      "id": "crawl_old_host_html",
+      "rows": [],
+      "status": "pass",
+      "summary": "no sampled new page mentions the old host",
+      "title": "Old host in new HTML"
+    }
+  ],
+  "command": "crawl",
+  "exit_code": 0,
+  "inputs": {
+    "discovered": 29,
+    "extra_paths": 5,
+    "new": "http://www.new-shop.example.test",
+    "old": "http://old-shop.example.test",
+    "sampled": 29,
+    "seed": "wp-migration-verify",
+    "sitemap": "http://old-shop.example.test/wp-sitemap.xml"
+  },
+  "notes": [],
+  "pages": [
+    {
+      "new": {
+        "bytes": 94469,
+        "canonical": "http://www.new-shop.example.test/",
+        "error": null,
+        "location": null,
+        "ms": 101,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/"
+      },
+      "old": {
+        "bytes": 94157,
+        "canonical": "http://old-shop.example.test/",
+        "error": null,
+        "location": null,
+        "ms": 87,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/"
+      },
+      "path": "/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 94485,
+        "canonical": "http://www.new-shop.example.test/about-us/",
+        "error": null,
+        "location": null,
+        "ms": 107,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "About us – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/about-us/"
+      },
+      "old": {
+        "bytes": 94173,
+        "canonical": "http://old-shop.example.test/about-us/",
+        "error": null,
+        "location": null,
+        "ms": 90,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "About us – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/about-us/"
+      },
+      "path": "/about-us/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 92027,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 99,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "labadmin – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/author/labadmin/"
+      },
+      "old": {
+        "bytes": 91715,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 93,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "labadmin – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/author/labadmin/"
+      },
+      "path": "/author/labadmin/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110386,
+        "canonical": "http://www.new-shop.example.test/bake-day-1/",
+        "error": null,
+        "location": null,
+        "ms": 93,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 1 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-1/"
+      },
+      "old": {
+        "bytes": 110014,
+        "canonical": "http://old-shop.example.test/bake-day-1/",
+        "error": null,
+        "location": null,
+        "ms": 100,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 1 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-1/"
+      },
+      "path": "/bake-day-1/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110396,
+        "canonical": "http://www.new-shop.example.test/bake-day-10/",
+        "error": null,
+        "location": null,
+        "ms": 136,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 10 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-10/"
+      },
+      "old": {
+        "bytes": 110024,
+        "canonical": "http://old-shop.example.test/bake-day-10/",
+        "error": null,
+        "location": null,
+        "ms": 98,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 10 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-10/"
+      },
+      "path": "/bake-day-10/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110396,
+        "canonical": "http://www.new-shop.example.test/bake-day-11/",
+        "error": null,
+        "location": null,
+        "ms": 138,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 11 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-11/"
+      },
+      "old": {
+        "bytes": 110024,
+        "canonical": "http://old-shop.example.test/bake-day-11/",
+        "error": null,
+        "location": null,
+        "ms": 104,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 11 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-11/"
+      },
+      "path": "/bake-day-11/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110397,
+        "canonical": "http://www.new-shop.example.test/bake-day-12/",
+        "error": null,
+        "location": null,
+        "ms": 126,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 12 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-12/"
+      },
+      "old": {
+        "bytes": 110025,
+        "canonical": "http://old-shop.example.test/bake-day-12/",
+        "error": null,
+        "location": null,
+        "ms": 105,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 12 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-12/"
+      },
+      "path": "/bake-day-12/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110383,
+        "canonical": "http://www.new-shop.example.test/bake-day-2/",
+        "error": null,
+        "location": null,
+        "ms": 112,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 2 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-2/"
+      },
+      "old": {
+        "bytes": 110011,
+        "canonical": "http://old-shop.example.test/bake-day-2/",
+        "error": null,
+        "location": null,
+        "ms": 95,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 2 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-2/"
+      },
+      "path": "/bake-day-2/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110383,
+        "canonical": "http://www.new-shop.example.test/bake-day-3/",
+        "error": null,
+        "location": null,
+        "ms": 98,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 3 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-3/"
+      },
+      "old": {
+        "bytes": 110011,
+        "canonical": "http://old-shop.example.test/bake-day-3/",
+        "error": null,
+        "location": null,
+        "ms": 102,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 3 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-3/"
+      },
+      "path": "/bake-day-3/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110381,
+        "canonical": "http://www.new-shop.example.test/bake-day-4/",
+        "error": null,
+        "location": null,
+        "ms": 94,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 4 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-4/"
+      },
+      "old": {
+        "bytes": 110009,
+        "canonical": "http://old-shop.example.test/bake-day-4/",
+        "error": null,
+        "location": null,
+        "ms": 95,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 4 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-4/"
+      },
+      "path": "/bake-day-4/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110382,
+        "canonical": "http://www.new-shop.example.test/bake-day-5/",
+        "error": null,
+        "location": null,
+        "ms": 97,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 5 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-5/"
+      },
+      "old": {
+        "bytes": 110010,
+        "canonical": "http://old-shop.example.test/bake-day-5/",
+        "error": null,
+        "location": null,
+        "ms": 97,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 5 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-5/"
+      },
+      "path": "/bake-day-5/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110382,
+        "canonical": "http://www.new-shop.example.test/bake-day-6/",
+        "error": null,
+        "location": null,
+        "ms": 96,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 6 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-6/"
+      },
+      "old": {
+        "bytes": 110010,
+        "canonical": "http://old-shop.example.test/bake-day-6/",
+        "error": null,
+        "location": null,
+        "ms": 92,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 6 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-6/"
+      },
+      "path": "/bake-day-6/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110384,
+        "canonical": "http://www.new-shop.example.test/bake-day-7/",
+        "error": null,
+        "location": null,
+        "ms": 102,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 7 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-7/"
+      },
+      "old": {
+        "bytes": 110012,
+        "canonical": "http://old-shop.example.test/bake-day-7/",
+        "error": null,
+        "location": null,
+        "ms": 115,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 7 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-7/"
+      },
+      "path": "/bake-day-7/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110387,
+        "canonical": "http://www.new-shop.example.test/bake-day-8/",
+        "error": null,
+        "location": null,
+        "ms": 94,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 8 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-8/"
+      },
+      "old": {
+        "bytes": 110015,
+        "canonical": "http://old-shop.example.test/bake-day-8/",
+        "error": null,
+        "location": null,
+        "ms": 103,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 8 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-8/"
+      },
+      "path": "/bake-day-8/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 110386,
+        "canonical": "http://www.new-shop.example.test/bake-day-9/",
+        "error": null,
+        "location": null,
+        "ms": 116,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 9 – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/bake-day-9/"
+      },
+      "old": {
+        "bytes": 110014,
+        "canonical": "http://old-shop.example.test/bake-day-9/",
+        "error": null,
+        "location": null,
+        "ms": 96,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Bake day 9 – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/bake-day-9/"
+      },
+      "path": "/bake-day-9/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 238008,
+        "canonical": "http://www.new-shop.example.test/cart/",
+        "error": null,
+        "location": null,
+        "ms": 108,
+        "robots": "max-image-preview:large, noindex, follow",
+        "status": 200,
+        "title": "Cart – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/cart/"
+      },
+      "old": {
+        "bytes": 237300,
+        "canonical": "http://old-shop.example.test/cart/",
+        "error": null,
+        "location": null,
+        "ms": 112,
+        "robots": "max-image-preview:large, noindex, follow",
+        "status": 200,
+        "title": "Cart – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/cart/"
+      },
+      "path": "/cart/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 108616,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 110,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Uncategorized – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/category/uncategorized/"
+      },
+      "old": {
+        "bytes": 108188,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 123,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Uncategorized – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/category/uncategorized/"
+      },
+      "path": "/category/uncategorized/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://www.new-shop.example.test/cart/",
+        "ms": 47,
+        "robots": null,
+        "status": 302,
+        "title": null,
+        "url": "http://www.new-shop.example.test/checkout/"
+      },
+      "old": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://old-shop.example.test/cart/",
+        "ms": 48,
+        "robots": null,
+        "status": 302,
+        "title": null,
+        "url": "http://old-shop.example.test/checkout/"
+      },
+      "path": "/checkout/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 94479,
+        "canonical": "http://www.new-shop.example.test/contact/",
+        "error": null,
+        "location": null,
+        "ms": 86,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Contact – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/contact/"
+      },
+      "old": {
+        "bytes": 94167,
+        "canonical": "http://old-shop.example.test/contact/",
+        "error": null,
+        "location": null,
+        "ms": 83,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Contact – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/contact/"
+      },
+      "path": "/contact/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 117784,
+        "canonical": "http://www.new-shop.example.test/hello-world/",
+        "error": null,
+        "location": null,
+        "ms": 102,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Hello world! – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/hello-world/"
+      },
+      "old": {
+        "bytes": 117388,
+        "canonical": "http://old-shop.example.test/hello-world/",
+        "error": null,
+        "location": null,
+        "ms": 103,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Hello world! – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/hello-world/"
+      },
+      "path": "/hello-world/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 87546,
+        "canonical": "http://www.new-shop.example.test/my-account/",
+        "error": null,
+        "location": null,
+        "ms": 88,
+        "robots": "max-image-preview:large, noindex, follow",
+        "status": 200,
+        "title": "My account – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/my-account/"
+      },
+      "old": {
+        "bytes": 87226,
+        "canonical": "http://old-shop.example.test/my-account/",
+        "error": null,
+        "location": null,
+        "ms": 90,
+        "robots": "max-image-preview:large, noindex, follow",
+        "status": 200,
+        "title": "My account – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/my-account/"
+      },
+      "path": "/my-account/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 125115,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 120,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Uncategorized – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/product-category/uncategorized/"
+      },
+      "old": {
+        "bytes": 124583,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 120,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Uncategorized – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/product-category/uncategorized/"
+      },
+      "path": "/product-category/uncategorized/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 130399,
+        "canonical": "http://www.new-shop.example.test/product/croissant-box/",
+        "error": null,
+        "location": null,
+        "ms": 138,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Croissant box – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/product/croissant-box/"
+      },
+      "old": {
+        "bytes": 129795,
+        "canonical": "http://old-shop.example.test/product/croissant-box/",
+        "error": null,
+        "location": null,
+        "ms": 125,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Croissant box – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/product/croissant-box/"
+      },
+      "path": "/product/croissant-box/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 130302,
+        "canonical": "http://www.new-shop.example.test/product/rye-loaf/",
+        "error": null,
+        "location": null,
+        "ms": 140,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Rye loaf – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/product/rye-loaf/"
+      },
+      "old": {
+        "bytes": 129698,
+        "canonical": "http://old-shop.example.test/product/rye-loaf/",
+        "error": null,
+        "location": null,
+        "ms": 126,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Rye loaf – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/product/rye-loaf/"
+      },
+      "path": "/product/rye-loaf/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 130416,
+        "canonical": "http://www.new-shop.example.test/product/sourdough-loaf/",
+        "error": null,
+        "location": null,
+        "ms": 122,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Sourdough loaf – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/product/sourdough-loaf/"
+      },
+      "old": {
+        "bytes": 129812,
+        "canonical": "http://old-shop.example.test/product/sourdough-loaf/",
+        "error": null,
+        "location": null,
+        "ms": 122,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Sourdough loaf – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/product/sourdough-loaf/"
+      },
+      "path": "/product/sourdough-loaf/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 130534,
+        "canonical": "http://www.new-shop.example.test/product/wedding-cake-deposit/",
+        "error": null,
+        "location": null,
+        "ms": 127,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Wedding cake deposit – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/product/wedding-cake-deposit/"
+      },
+      "old": {
+        "bytes": 129930,
+        "canonical": "http://old-shop.example.test/product/wedding-cake-deposit/",
+        "error": null,
+        "location": null,
+        "ms": 122,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Wedding cake deposit – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/product/wedding-cake-deposit/"
+      },
+      "path": "/product/wedding-cake-deposit/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 88087,
+        "canonical": "http://www.new-shop.example.test/sample-page/",
+        "error": null,
+        "location": null,
+        "ms": 90,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Sample Page – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/sample-page/"
+      },
+      "old": {
+        "bytes": 87771,
+        "canonical": "http://old-shop.example.test/sample-page/",
+        "error": null,
+        "location": null,
+        "ms": 94,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Sample Page – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/sample-page/"
+      },
+      "path": "/sample-page/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 124847,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 115,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Shop – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/shop/"
+      },
+      "old": {
+        "bytes": 124319,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 118,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Shop – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/shop/"
+      },
+      "path": "/shop/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 94491,
+        "canonical": "http://www.new-shop.example.test/wholesale/",
+        "error": null,
+        "location": null,
+        "ms": 87,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Wholesale – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/wholesale/"
+      },
+      "old": {
+        "bytes": 94179,
+        "canonical": "http://old-shop.example.test/wholesale/",
+        "error": null,
+        "location": null,
+        "ms": 83,
+        "robots": "max-image-preview:large",
+        "status": 200,
+        "title": "Wholesale – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/wholesale/"
+      },
+      "path": "/wholesale/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://www.new-shop.example.test/menu/",
+        "ms": 46,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://www.new-shop.example.test/old-menu/"
+      },
+      "old": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://old-shop.example.test/menu/",
+        "ms": 48,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://old-shop.example.test/old-menu/"
+      },
+      "path": "/old-menu/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://www.new-shop.example.test/wholesale/",
+        "ms": 43,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://www.new-shop.example.test/trade/"
+      },
+      "old": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://old-shop.example.test/wholesale/",
+        "ms": 48,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://old-shop.example.test/trade/"
+      },
+      "path": "/trade/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://www.new-shop.example.test/contact/",
+        "ms": 43,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://www.new-shop.example.test/find-us/"
+      },
+      "old": {
+        "bytes": 0,
+        "canonical": null,
+        "error": null,
+        "location": "http://old-shop.example.test/contact/",
+        "ms": 42,
+        "robots": null,
+        "status": 301,
+        "title": null,
+        "url": "http://old-shop.example.test/find-us/"
+      },
+      "path": "/find-us/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 94802,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 71,
+        "robots": "noindex, follow, max-image-preview:large",
+        "status": 200,
+        "title": "Search Results for “croissant” – Juniper Lane Bakery (fictional)",
+        "url": "http://www.new-shop.example.test/?s=croissant"
+      },
+      "old": {
+        "bytes": 94474,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 86,
+        "robots": "noindex, follow, max-image-preview:large",
+        "status": 200,
+        "title": "Search Results for “croissant” – Juniper Lane Bakery (fictional)",
+        "url": "http://old-shop.example.test/?s=croissant"
+      },
+      "path": "/?s=croissant",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    },
+    {
+      "new": {
+        "bytes": 83673,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 57,
+        "robots": null,
+        "status": 404,
+        "title": null,
+        "url": "http://www.new-shop.example.test/no-such-page/"
+      },
+      "old": {
+        "bytes": 83401,
+        "canonical": null,
+        "error": null,
+        "location": null,
+        "ms": 57,
+        "robots": null,
+        "status": 404,
+        "title": null,
+        "url": "http://old-shop.example.test/no-such-page/"
+      },
+      "path": "/no-such-page/",
+      "problems": [],
+      "status": "pass",
+      "warnings": []
+    }
+  ],
+  "report_version": 2,
+  "result": "match",
+  "strict": false,
+  "tool": "wp-migration-verify",
+  "tool_version": "0.2.0",
+  "totals": {
+    "fail": 0,
+    "pass": 6,
+    "skipped": 0,
+    "warn": 0
+  }
+}

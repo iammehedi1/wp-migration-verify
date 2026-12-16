@@ -1,0 +1,10 @@
+wp-migration-verify scan-dump: CLEAN (exit 0)
+dump    /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-clean.sql  331,878 bytes  sha256:05154572cafc  prefix wp_
+        1,937 rows, 4,395 text values, 142 serialized
+
+[PASS] Serialized PHP values: all 142 serialized values unserialize
+[PASS] Old-domain references: no references to old-shop.example.test; 59 in posts.guid ignored (GUIDs keep the old host)
+[PASS] Double-encoded UTF-8: no double-encoded UTF-8 in 4,395 text values
+[PASS] Dump parsing: 1,937 rows in 25 tables from 25 INSERT statements
+
+4 passed, 0 warnings, 0 failed, 0 skipped

@@ -1,0 +1,525 @@
+{
+  "checks": [
+    {
+      "id": "site_urls",
+      "rows": [
+        {
+          "name": "home",
+          "source": "http://old-shop.example.test",
+          "target": "http://www.new-shop.example.test"
+        },
+        {
+          "name": "siteurl",
+          "source": "http://old-shop.example.test",
+          "target": "http://www.new-shop.example.test"
+        }
+      ],
+      "status": "pass",
+      "summary": "home moved old-shop.example.test to www.new-shop.example.test; siteurl consistent",
+      "title": "Site URLs (home, siteurl)"
+    },
+    {
+      "id": "critical_settings",
+      "rows": [
+        {
+          "match": true,
+          "name": "WPLANG",
+          "severity": "warn",
+          "source": null,
+          "target": null
+        },
+        {
+          "match": true,
+          "name": "blog_charset",
+          "severity": "warn",
+          "source": "UTF-8",
+          "target": "UTF-8"
+        },
+        {
+          "match": false,
+          "name": "blog_public",
+          "severity": "fail",
+          "source": "1",
+          "target": "0"
+        },
+        {
+          "match": true,
+          "name": "default_role",
+          "severity": "fail",
+          "source": "subscriber",
+          "target": "subscriber"
+        },
+        {
+          "match": true,
+          "name": "gmt_offset",
+          "severity": "warn",
+          "source": "0",
+          "target": "0"
+        },
+        {
+          "match": true,
+          "name": "page_for_posts",
+          "severity": "warn",
+          "source": "0",
+          "target": "0"
+        },
+        {
+          "match": true,
+          "name": "page_on_front",
+          "severity": "warn",
+          "source": "16",
+          "target": "16"
+        },
+        {
+          "match": true,
+          "name": "permalink_structure",
+          "severity": "fail",
+          "source": "/%postname%/",
+          "target": "/%postname%/"
+        },
+        {
+          "match": true,
+          "name": "show_on_front",
+          "severity": "warn",
+          "source": "page",
+          "target": "page"
+        },
+        {
+          "match": true,
+          "name": "timezone_string",
+          "severity": "warn",
+          "source": "Europe/London",
+          "target": "Europe/London"
+        },
+        {
+          "match": true,
+          "name": "users_can_register",
+          "severity": "fail",
+          "source": "0",
+          "target": "0"
+        }
+      ],
+      "status": "fail",
+      "summary": "target discourages search engines (blog_public=0)",
+      "title": "Critical settings"
+    },
+    {
+      "charset": {
+        "source": "utf8mb4",
+        "target": "utf8mb4"
+      },
+      "extra": [],
+      "id": "database",
+      "missing": [
+        "wpmv_redirects"
+      ],
+      "rows": [
+        {
+          "name": "terms",
+          "note": "charset utf8mb4 -> utf8mb3: 4-byte characters (emoji, some CJK) are lost",
+          "source": "InnoDB utf8mb4_unicode_520_ci",
+          "target": "InnoDB utf8mb3_general_ci"
+        },
+        {
+          "name": "wpmv_redirects",
+          "note": "table not in target",
+          "source": "present",
+          "target": "missing"
+        }
+      ],
+      "status": "fail",
+      "summary": "1 table missing in target; 1 table lost utf8mb4; target mixes 2 collations (utf8mb3_general_ci, utf8mb4_unicode_520_ci)",
+      "target_collations": [
+        "utf8mb3_general_ci",
+        "utf8mb4_unicode_520_ci"
+      ],
+      "title": "Tables, engines, charsets"
+    },
+    {
+      "id": "table_rows",
+      "rows": [
+        {
+          "delta": -3,
+          "match": false,
+          "name": "posts",
+          "source": 59,
+          "target": 56,
+          "volatile": false
+        },
+        {
+          "delta": 15,
+          "match": false,
+          "name": "usermeta",
+          "source": 205,
+          "target": 220,
+          "volatile": false
+        },
+        {
+          "delta": 1,
+          "match": false,
+          "name": "users",
+          "source": 12,
+          "target": 13,
+          "volatile": false
+        },
+        {
+          "delta": -3,
+          "match": false,
+          "name": "wc_orders",
+          "source": 29,
+          "target": 26,
+          "volatile": false
+        }
+      ],
+      "status": "fail",
+      "summary": "2 tables lost rows: posts, wc_orders",
+      "title": "Table row counts"
+    },
+    {
+      "id": "content_counts",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "attachment",
+          "source": 7,
+          "target": 7
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "page",
+          "source": 11,
+          "target": 11
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "post",
+          "source": 13,
+          "target": 13
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "product",
+          "source": 4,
+          "target": 4
+        },
+        {
+          "delta": -3,
+          "match": false,
+          "name": "shop_order",
+          "source": 23,
+          "target": 20
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "shop_order_refund",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "fail",
+      "summary": "1 of 6 content types differ",
+      "title": "Content counts"
+    },
+    {
+      "id": "serialized_integrity",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 143 serialized values unserialize on the target",
+      "title": "Serialized PHP values"
+    },
+    {
+      "id": "mojibake",
+      "rows": [
+        {
+          "delta": 1,
+          "match": false,
+          "name": "posts.post_content",
+          "source": 0,
+          "target": 1
+        }
+      ],
+      "status": "fail",
+      "summary": "values with double-encoded UTF-8 (Ã© for é) went from 0 to 1: the data passed through a latin1 connection or dump",
+      "title": "Double-encoded UTF-8"
+    },
+    {
+      "id": "old_domain_urls",
+      "old_hosts": [
+        "old-shop.example.test"
+      ],
+      "rows": [],
+      "scope": "all encodings",
+      "status": "pass",
+      "summary": "no references to old-shop.example.test in target content (all encodings)",
+      "title": "Old-domain references"
+    },
+    {
+      "attachments_missing": [
+        "2026/11/rye-loaf.jpg",
+        "2026/11/wedding-cake-300x200.jpg"
+      ],
+      "attachments_missing_before": [],
+      "changed": [],
+      "extra": [],
+      "id": "media",
+      "missing": [
+        "2026/10/price-list.pdf",
+        "2026/11/rye-loaf.jpg",
+        "2026/11/wedding-cake-300x200.jpg"
+      ],
+      "status": "fail",
+      "summary": "3 files missing, 0 changed, 0 extra, 2 attachments in the database point at no file (source 57 files / 361,310 bytes, target 54 / 339,969)",
+      "title": "Uploads",
+      "totals": {
+        "checksums_compared": 54,
+        "hash_sample": 1,
+        "source_bytes": 361310,
+        "source_files": 57,
+        "target_bytes": 339969,
+        "target_files": 54
+      }
+    },
+    {
+      "id": "woocommerce_orders",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-cancelled",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": -2,
+          "match": false,
+          "name": "wc-completed",
+          "source": 14,
+          "target": 12
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-on-hold",
+          "source": 2,
+          "target": 2
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-pending",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-processing",
+          "source": 4,
+          "target": 4
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-refunded",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "fail",
+      "summary": "1 of 6 order statuses differ (-2 orders)",
+      "title": "WooCommerce orders"
+    },
+    {
+      "id": "woocommerce_hpos",
+      "rows": [
+        {
+          "match": true,
+          "name": "enabled",
+          "source": true,
+          "target": true
+        },
+        {
+          "match": true,
+          "name": "sync",
+          "source": true,
+          "target": true
+        },
+        {
+          "match": false,
+          "name": "orders_table",
+          "source": 23,
+          "target": 21
+        },
+        {
+          "match": false,
+          "name": "legacy_posts",
+          "source": 23,
+          "target": 20
+        },
+        {
+          "match": true,
+          "name": "placeholders",
+          "source": 0,
+          "target": 0
+        },
+        {
+          "match": false,
+          "name": "missing_in_posts",
+          "source": 0,
+          "target": 1
+        },
+        {
+          "match": true,
+          "name": "missing_in_orders_table",
+          "source": 0,
+          "target": 0
+        }
+      ],
+      "status": "fail",
+      "summary": "target: 1 order missing from the legacy posts table although sync is on",
+      "title": "WooCommerce order storage (HPOS)"
+    },
+    {
+      "id": "woocommerce_subscriptions",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-active",
+          "source": 3,
+          "target": 3
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-cancelled",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": -1,
+          "match": false,
+          "name": "wc-on-hold",
+          "source": 1,
+          "target": 0
+        }
+      ],
+      "status": "fail",
+      "summary": "1 of 3 subscription statuses differ (-1 subscription)",
+      "title": "WooCommerce subscriptions"
+    },
+    {
+      "id": "users_roles",
+      "rows": [
+        {
+          "delta": 1,
+          "match": false,
+          "name": "administrator",
+          "source": 1,
+          "target": 2
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "customer",
+          "source": 8,
+          "target": 8
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "editor",
+          "source": 2,
+          "target": 2
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "shop_manager",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "fail",
+      "summary": "users 12 -> 13; administrators 1 -> 2",
+      "title": "Users and roles",
+      "totals": {
+        "source": 12,
+        "target": 13
+      }
+    },
+    {
+      "id": "cron",
+      "rows": [
+        {
+          "match": false,
+          "name": "wpmv_nightly_report",
+          "source": 1,
+          "target": 0
+        }
+      ],
+      "status": "fail",
+      "summary": "1 recurring hook not scheduled on target (wpmv_nightly_report)",
+      "title": "WP-Cron events"
+    },
+    {
+      "id": "plugins_theme",
+      "rows": [
+        {
+          "kind": "mu-plugin",
+          "name": "wpmv-redirects.php",
+          "note": "not active on target",
+          "source": "1.0.0",
+          "target": null
+        }
+      ],
+      "status": "fail",
+      "summary": "1 missing or changed on target: wpmv-redirects.php",
+      "title": "Plugins and theme"
+    }
+  ],
+  "command": "compare",
+  "exit_code": 1,
+  "inputs": {
+    "source": {
+      "environment": {
+        "db_server": "11.4.14-MariaDB-ubu2404",
+        "php_version": "8.3.37",
+        "wp_version": "7.2"
+      },
+      "generated_at": "2026-12-16T11:49:38Z",
+      "home_url": "http://old-shop.example.test",
+      "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source.json",
+      "schema_version": 2,
+      "sha256": "5d45ffc1f7d7f1e7eff77236d6b766e079bfefbfce5e568899630dc1eb4dc732"
+    },
+    "target": {
+      "environment": {
+        "db_server": "11.4.14-MariaDB-ubu2404",
+        "php_version": "8.3.37",
+        "wp_version": "7.2"
+      },
+      "generated_at": "2026-12-16T11:50:20Z",
+      "home_url": "http://www.new-shop.example.test",
+      "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-drift.json",
+      "schema_version": 2,
+      "sha256": "8a6901fca3b3d69ed9b62f11cabf196c0c975f8a20288f5e3c017207fe18b2b3"
+    }
+  },
+  "report_version": 2,
+  "result": "differences",
+  "strict": false,
+  "tool": "wp-migration-verify",
+  "tool_version": "0.2.0",
+  "totals": {
+    "fail": 12,
+    "pass": 3,
+    "skipped": 0,
+    "warn": 0
+  }
+}

@@ -1,0 +1,43 @@
+wp-migration-verify compare: DIFFERENCES FOUND (exit 1)
+source  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source.json  http://old-shop.example.test  sha256:5d45ffc1f7d7
+target  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-drift.json  http://www.new-shop.example.test  sha256:8a6901fca3b3
+
+[PASS] Site URLs (home, siteurl): home moved old-shop.example.test to www.new-shop.example.test; siteurl consistent
+[FAIL] Critical settings: target discourages search engines (blog_public=0)
+       blog_public                                 1 -> 0
+[FAIL] Tables, engines, charsets: 1 table missing in target; 1 table lost utf8mb4; target mixes 2 collations (utf8mb3_general_ci, utf8mb4_unicode_520_ci)
+       terms                            InnoDB utf8mb4_unicode_520_ci -> InnoDB utf8mb3_general_ci  charset utf8mb4 -> utf8mb3: 4-byte characters (emoji, some CJK) are lost
+       wpmv_redirects                        present -> missing       table not in target
+[FAIL] Table row counts: 2 tables lost rows: posts, wc_orders
+       posts                                      59 -> 56           (-3)
+       usermeta                                  205 -> 220          (+15)
+       users                                      12 -> 13           (+1)
+       wc_orders                                  29 -> 26           (-3)
+[FAIL] Content counts: 1 of 6 content types differ
+       shop_order                                 23 -> 20           (-3)
+[PASS] Serialized PHP values: all 143 serialized values unserialize on the target
+[FAIL] Double-encoded UTF-8: values with double-encoded UTF-8 (Ã© for é) went from 0 to 1: the data passed through a latin1 connection or dump
+       posts.post_content                          0 -> 1            (+1)
+[PASS] Old-domain references: no references to old-shop.example.test in target content (all encodings)
+[FAIL] Uploads: 3 files missing, 0 changed, 0 extra, 2 attachments in the database point at no file (source 57 files / 361,310 bytes, target 54 / 339,969)
+       missing  2026/10/price-list.pdf
+       missing  2026/11/rye-loaf.jpg
+       missing  2026/11/wedding-cake-300x200.jpg
+       no file  2026/11/rye-loaf.jpg  (attachment in database)
+       no file  2026/11/wedding-cake-300x200.jpg  (attachment in database)
+[FAIL] WooCommerce orders: 1 of 6 order statuses differ (-2 orders)
+       wc-completed                               14 -> 12           (-2)
+[FAIL] WooCommerce order storage (HPOS): target: 1 order missing from the legacy posts table although sync is on
+       orders_table                               23 -> 21
+       legacy_posts                               23 -> 20
+       missing_in_posts                            0 -> 1
+[FAIL] WooCommerce subscriptions: 1 of 3 subscription statuses differ (-1 subscription)
+       wc-on-hold                                  1 -> 0            (-1)
+[FAIL] Users and roles: users 12 -> 13; administrators 1 -> 2
+       administrator                               1 -> 2            (+1)
+[FAIL] WP-Cron events: 1 recurring hook not scheduled on target (wpmv_nightly_report)
+       wpmv_nightly_report                         1 -> 0
+[FAIL] Plugins and theme: 1 missing or changed on target: wpmv-redirects.php
+       wpmv-redirects.php                      1.0.0 -> -             not active on target
+
+3 passed, 0 warnings, 12 failed, 0 skipped

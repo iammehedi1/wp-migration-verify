@@ -1,0 +1,498 @@
+{
+  "checks": [
+    {
+      "id": "site_urls",
+      "rows": [
+        {
+          "name": "home",
+          "source": "http://old-shop.example.test",
+          "target": "http://www.new-shop.example.test"
+        },
+        {
+          "name": "siteurl",
+          "source": "http://old-shop.example.test",
+          "target": "http://www.new-shop.example.test"
+        }
+      ],
+      "status": "pass",
+      "summary": "home moved old-shop.example.test to www.new-shop.example.test; siteurl consistent",
+      "title": "Site URLs (home, siteurl)"
+    },
+    {
+      "id": "critical_settings",
+      "rows": [
+        {
+          "match": true,
+          "name": "WPLANG",
+          "severity": "warn",
+          "source": null,
+          "target": null
+        },
+        {
+          "match": true,
+          "name": "blog_charset",
+          "severity": "warn",
+          "source": "UTF-8",
+          "target": "UTF-8"
+        },
+        {
+          "match": true,
+          "name": "blog_public",
+          "severity": "fail",
+          "source": "1",
+          "target": "1"
+        },
+        {
+          "match": true,
+          "name": "default_role",
+          "severity": "fail",
+          "source": "subscriber",
+          "target": "subscriber"
+        },
+        {
+          "match": true,
+          "name": "gmt_offset",
+          "severity": "warn",
+          "source": "0",
+          "target": "0"
+        },
+        {
+          "match": true,
+          "name": "page_for_posts",
+          "severity": "warn",
+          "source": "0",
+          "target": "0"
+        },
+        {
+          "match": true,
+          "name": "page_on_front",
+          "severity": "warn",
+          "source": "16",
+          "target": "16"
+        },
+        {
+          "match": true,
+          "name": "permalink_structure",
+          "severity": "fail",
+          "source": "/%postname%/",
+          "target": "/%postname%/"
+        },
+        {
+          "match": true,
+          "name": "show_on_front",
+          "severity": "warn",
+          "source": "page",
+          "target": "page"
+        },
+        {
+          "match": true,
+          "name": "timezone_string",
+          "severity": "warn",
+          "source": "Europe/London",
+          "target": "Europe/London"
+        },
+        {
+          "match": true,
+          "name": "users_can_register",
+          "severity": "fail",
+          "source": "0",
+          "target": "0"
+        }
+      ],
+      "status": "pass",
+      "summary": "all 11 settings match",
+      "title": "Critical settings"
+    },
+    {
+      "charset": {
+        "source": "utf8mb4",
+        "target": "utf8mb4"
+      },
+      "extra": [],
+      "id": "database",
+      "missing": [],
+      "rows": [],
+      "status": "pass",
+      "summary": "all 53 tables present with the same engine and collation",
+      "target_collations": [
+        "utf8mb4_unicode_520_ci"
+      ],
+      "title": "Tables, engines, charsets"
+    },
+    {
+      "id": "table_rows",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 53 tables have the same row count",
+      "title": "Table row counts"
+    },
+    {
+      "id": "content_counts",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "attachment",
+          "source": 7,
+          "target": 7
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "page",
+          "source": 11,
+          "target": 11
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "post",
+          "source": 13,
+          "target": 13
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "product",
+          "source": 4,
+          "target": 4
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "shop_order",
+          "source": 23,
+          "target": 23
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "shop_order_refund",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "pass",
+      "summary": "all 6 content types match (59 items)",
+      "title": "Content counts"
+    },
+    {
+      "id": "serialized_integrity",
+      "rows": [
+        {
+          "bytes": 186,
+          "error": {
+            "actual": 78,
+            "declared": 74,
+            "delta": 4,
+            "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+            "offset": 25
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "359",
+          "key": "theme_mods_ipsum",
+          "location": "options.option_value",
+          "new": true
+        },
+        {
+          "bytes": 311,
+          "error": {
+            "actual": 78,
+            "declared": 74,
+            "delta": 4,
+            "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+            "offset": 16
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "358",
+          "key": "wpmv_demo_settings",
+          "location": "options.option_value",
+          "new": true
+        },
+        {
+          "bytes": 171,
+          "error": {
+            "actual": 37,
+            "declared": 33,
+            "delta": 4,
+            "message": "string declares 33 bytes but the closing quote is not there; the text runs 37 bytes (+4)",
+            "offset": 17
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "42",
+          "key": "_wpmv_map_settings",
+          "location": "postmeta.meta_value",
+          "new": true
+        }
+      ],
+      "status": "fail",
+      "summary": "3 values broken by the migration (_wpmv_map_settings, theme_mods_ipsum, wpmv_demo_settings); WordPress reads each as false",
+      "title": "Serialized PHP values"
+    },
+    {
+      "id": "mojibake",
+      "rows": [],
+      "status": "pass",
+      "summary": "no double-encoded UTF-8 found",
+      "title": "Double-encoded UTF-8"
+    },
+    {
+      "id": "old_domain_urls",
+      "old_hosts": [
+        "old-shop.example.test"
+      ],
+      "rows": [],
+      "scope": "all encodings",
+      "status": "pass",
+      "summary": "no references to old-shop.example.test in target content (all encodings)",
+      "title": "Old-domain references"
+    },
+    {
+      "attachments_missing": [],
+      "attachments_missing_before": [],
+      "changed": [],
+      "extra": [],
+      "id": "media",
+      "missing": [],
+      "status": "pass",
+      "summary": "all 57 source files present (361,310 bytes); sizes match, 57 checksums compared",
+      "title": "Uploads",
+      "totals": {
+        "checksums_compared": 57,
+        "hash_sample": 1,
+        "source_bytes": 361310,
+        "source_files": 57,
+        "target_bytes": 361310,
+        "target_files": 57
+      }
+    },
+    {
+      "id": "woocommerce_orders",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-cancelled",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-completed",
+          "source": 14,
+          "target": 14
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-on-hold",
+          "source": 2,
+          "target": 2
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-pending",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-processing",
+          "source": 4,
+          "target": 4
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-refunded",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "pass",
+      "summary": "all 6 order statuses match (23 orders)",
+      "title": "WooCommerce orders"
+    },
+    {
+      "id": "woocommerce_hpos",
+      "rows": [
+        {
+          "match": true,
+          "name": "enabled",
+          "source": true,
+          "target": true
+        },
+        {
+          "match": true,
+          "name": "sync",
+          "source": true,
+          "target": true
+        },
+        {
+          "match": true,
+          "name": "orders_table",
+          "source": 23,
+          "target": 23
+        },
+        {
+          "match": true,
+          "name": "legacy_posts",
+          "source": 23,
+          "target": 23
+        },
+        {
+          "match": true,
+          "name": "placeholders",
+          "source": 0,
+          "target": 0
+        },
+        {
+          "match": true,
+          "name": "missing_in_posts",
+          "source": 0,
+          "target": 0
+        },
+        {
+          "match": true,
+          "name": "missing_in_orders_table",
+          "source": 0,
+          "target": 0
+        }
+      ],
+      "status": "pass",
+      "summary": "both sides use HPOS with sync; order tables consistent",
+      "title": "WooCommerce order storage (HPOS)"
+    },
+    {
+      "id": "woocommerce_subscriptions",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-active",
+          "source": 3,
+          "target": 3
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-cancelled",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "wc-on-hold",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "pass",
+      "summary": "all 3 subscription statuses match (5)",
+      "title": "WooCommerce subscriptions"
+    },
+    {
+      "id": "users_roles",
+      "rows": [
+        {
+          "delta": 0,
+          "match": true,
+          "name": "administrator",
+          "source": 1,
+          "target": 1
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "customer",
+          "source": 8,
+          "target": 8
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "editor",
+          "source": 2,
+          "target": 2
+        },
+        {
+          "delta": 0,
+          "match": true,
+          "name": "shop_manager",
+          "source": 1,
+          "target": 1
+        }
+      ],
+      "status": "pass",
+      "summary": "all 12 users and 4 roles match",
+      "title": "Users and roles",
+      "totals": {
+        "source": 12,
+        "target": 12
+      }
+    },
+    {
+      "id": "cron",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 16 recurring hooks scheduled",
+      "title": "WP-Cron events"
+    },
+    {
+      "id": "plugins_theme",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 1 active plugins and the theme match",
+      "title": "Plugins and theme"
+    }
+  ],
+  "command": "compare",
+  "exit_code": 1,
+  "inputs": {
+    "source": {
+      "environment": {
+        "db_server": "11.4.14-MariaDB-ubu2404",
+        "php_version": "8.3.37",
+        "wp_version": "7.2"
+      },
+      "generated_at": "2026-12-16T11:49:38Z",
+      "home_url": "http://old-shop.example.test",
+      "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source.json",
+      "schema_version": 2,
+      "sha256": "5d45ffc1f7d7f1e7eff77236d6b766e079bfefbfce5e568899630dc1eb4dc732"
+    },
+    "target": {
+      "environment": {
+        "db_server": "11.4.14-MariaDB-ubu2404",
+        "php_version": "8.3.37",
+        "wp_version": "7.2"
+      },
+      "generated_at": "2026-12-16T11:50:06Z",
+      "home_url": "http://www.new-shop.example.test",
+      "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-naive.json",
+      "schema_version": 2,
+      "sha256": "2ec7380f48325050759e6387cd1e0e2e9337cf759481c0ed2c66090b8008b331"
+    }
+  },
+  "report_version": 2,
+  "result": "differences",
+  "strict": false,
+  "tool": "wp-migration-verify",
+  "tool_version": "0.2.0",
+  "totals": {
+    "fail": 1,
+    "pass": 14,
+    "skipped": 0,
+    "warn": 0
+  }
+}

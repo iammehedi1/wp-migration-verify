@@ -1,0 +1,739 @@
+{
+    "schema": "wp-migration-verify/manifest",
+    "schema_version": 2,
+    "generated_at": "2026-12-16T11:50:06Z",
+    "generator": "exporter/export-manifest.php 0.2.0",
+    "site": {
+        "name": "Juniper Lane Bakery (fictional)",
+        "home_url": "http://www.new-shop.example.test",
+        "siteurl": "http://www.new-shop.example.test",
+        "wp_version": "7.2",
+        "php_version": "8.3.37",
+        "db_server": "11.4.14-MariaDB-ubu2404",
+        "multisite": false,
+        "table_prefix": "wp_"
+    },
+    "settings": {
+        "blog_public": "1",
+        "permalink_structure": "/%postname%/",
+        "users_can_register": "0",
+        "default_role": "subscriber",
+        "timezone_string": "Europe/London",
+        "gmt_offset": "0",
+        "WPLANG": null,
+        "show_on_front": "page",
+        "page_on_front": "16",
+        "page_for_posts": "0",
+        "blog_charset": "UTF-8"
+    },
+    "database": {
+        "charset": "utf8mb4",
+        "collate": "",
+        "tables": {
+            "actionscheduler_actions": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 34
+            },
+            "actionscheduler_claims": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "actionscheduler_groups": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 7
+            },
+            "actionscheduler_logs": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 34
+            },
+            "commentmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 65
+            },
+            "comments": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 66
+            },
+            "links": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "options": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 356
+            },
+            "postmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 671
+            },
+            "posts": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 59
+            },
+            "termmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 1
+            },
+            "terms": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 15
+            },
+            "term_relationships": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 21
+            },
+            "term_taxonomy": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 15
+            },
+            "usermeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 205
+            },
+            "users": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 12
+            },
+            "wc_admin_notes": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_admin_note_actions": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_category_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_customer_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 8
+            },
+            "wc_download_log": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_orders": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 29
+            },
+            "wc_orders_meta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 51
+            },
+            "wc_order_addresses": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 23
+            },
+            "wc_order_coupon_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_order_operational_data": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 24
+            },
+            "wc_order_product_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_order_stats": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_order_tax_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_product_attributes_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_product_download_directories": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 2
+            },
+            "wc_product_meta_lookup": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 4
+            },
+            "wc_rate_limits": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_reserved_stock": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_stock_notificationmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_stock_notifications": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wc_tax_rate_classes": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 2
+            },
+            "wc_webhooks": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_api_keys": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_attribute_taxonomies": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_downloadable_product_permissions": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_log": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_order_itemmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 207
+            },
+            "woocommerce_order_items": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 23
+            },
+            "woocommerce_payment_tokenmeta": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_payment_tokens": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_sessions": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_shipping_zones": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_shipping_zone_locations": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_shipping_zone_methods": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_tax_rates": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "woocommerce_tax_rate_locations": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 0
+            },
+            "wpmv_redirects": {
+                "engine": "InnoDB",
+                "collation": "utf8mb4_unicode_520_ci",
+                "rows": 3
+            }
+        }
+    },
+    "content_counts": {
+        "attachment": 7,
+        "page": 11,
+        "post": 13,
+        "product": 4,
+        "shop_order": 23,
+        "shop_order_refund": 1
+    },
+    "media": {
+        "hash_sample": 1,
+        "files": [
+            {
+                "path": "2026/10/price-list.pdf",
+                "sha256": "e50ee71980efd76aee87e2f64e149952bab9a79cf5ab2c9ff9e10ea2f8c79055",
+                "size": 32
+            },
+            {
+                "path": "2026/11/croissant-tray-100x100.jpg",
+                "sha256": "4242af4fb7eda51d96a017dbce3e4723b77fafe2f392eec32818ddfde13adcf6",
+                "size": 943
+            },
+            {
+                "path": "2026/11/croissant-tray-1024x683.jpg",
+                "sha256": "6090c6dd2e49ed847b18c494065b3f1ec1821104e3c7b5fec0392f58a058721b",
+                "size": 14206
+            },
+            {
+                "path": "2026/11/croissant-tray-150x150.jpg",
+                "sha256": "5e9ea694d489ddce7ecf75d0d00c04987b2d621dd608ab3d2fb476b108cda090",
+                "size": 1216
+            },
+            {
+                "path": "2026/11/croissant-tray-300x200.jpg",
+                "sha256": "a35dfd538abdb7580a27c676b110cccc644069d6e68e7ee6a37305948481b228",
+                "size": 1989
+            },
+            {
+                "path": "2026/11/croissant-tray-300x300.jpg",
+                "sha256": "54a7e4c7f88d2f65c6a65d37fa973a08d55f8395f0e93058eb306ad1ac9c206d",
+                "size": 2496
+            },
+            {
+                "path": "2026/11/croissant-tray-600x400.jpg",
+                "sha256": "42878567cb4504c75820422d48a8e01c05345d016f031f4f04f03e918e89e5d1",
+                "size": 5934
+            },
+            {
+                "path": "2026/11/croissant-tray-768x512.jpg",
+                "sha256": "5e74598aa1709bf72172b6d93bfee5aa548f0315c6ee88321e34a306a17da478",
+                "size": 8733
+            },
+            {
+                "path": "2026/11/croissant-tray.jpg",
+                "sha256": "0ab79f4f538813d2ae9e9d599ff4e37f65ea3e92e14c7ff1a48ce9e6d74628b3",
+                "size": 19580
+            },
+            {
+                "path": "2026/11/flour-sacks-100x100.jpg",
+                "sha256": "e8605ec0f9c30b7246966f8e231636045cbb3d8fe30ba03045ff0c8fc9b174f0",
+                "size": 933
+            },
+            {
+                "path": "2026/11/flour-sacks-1024x683.jpg",
+                "sha256": "0d02b72de20a0d7bd6f6fd715825e9d8d8196d2c888702cca606dfefd8ba505e",
+                "size": 14028
+            },
+            {
+                "path": "2026/11/flour-sacks-150x150.jpg",
+                "sha256": "89dd07206560022a22f96a22687c7c6589979b357f22c1c10f915cbf0ff79bd9",
+                "size": 1204
+            },
+            {
+                "path": "2026/11/flour-sacks-300x200.jpg",
+                "sha256": "290a54ba66aa9726f44c9b387188ee33b3406738383f96f933b0874f65a5dd3d",
+                "size": 1965
+            },
+            {
+                "path": "2026/11/flour-sacks-300x300.jpg",
+                "sha256": "0403c18ead936c4363548cd6ca54cf9487bdb7d6fdf0887e6a8f2da3b2d61d5d",
+                "size": 2468
+            },
+            {
+                "path": "2026/11/flour-sacks-600x400.jpg",
+                "sha256": "cfe9afaa82ab86e221a572687be703fd6b6e07813e3e0b43fc676b37ca078f39",
+                "size": 5815
+            },
+            {
+                "path": "2026/11/flour-sacks-768x512.jpg",
+                "sha256": "d255f2fa16665edc906f81db4212dc6524e4b9764030c440ccf8be3b309cae82",
+                "size": 8632
+            },
+            {
+                "path": "2026/11/flour-sacks.jpg",
+                "sha256": "9892faebdb00a662a43e41f38621446309b042c02ef46172fc1f65ba0e89405d",
+                "size": 19603
+            },
+            {
+                "path": "2026/11/rye-loaf-100x100.jpg",
+                "sha256": "7af97502a8dce49306bb209030695eed79e051cbc5351129df06bd3b8e229a99",
+                "size": 940
+            },
+            {
+                "path": "2026/11/rye-loaf-1024x683.jpg",
+                "sha256": "7c05c78d9f9db16fe852e6185ab8476303354bf9d5f70e3ebd20175233137fd7",
+                "size": 13962
+            },
+            {
+                "path": "2026/11/rye-loaf-150x150.jpg",
+                "sha256": "2801af263fe50ac1968f9717a748abf670bb2305b46b4437904ba51e3f43342c",
+                "size": 1202
+            },
+            {
+                "path": "2026/11/rye-loaf-300x200.jpg",
+                "sha256": "46fb579656d679ed1046657f3f5a7524901a53b1f1d3e449fa8a3ee80836077d",
+                "size": 1965
+            },
+            {
+                "path": "2026/11/rye-loaf-300x300.jpg",
+                "sha256": "6a632f427bc67dc639e3ac4e6886715569db57a0faba040f51d696b3cce6b03d",
+                "size": 2451
+            },
+            {
+                "path": "2026/11/rye-loaf-600x400.jpg",
+                "sha256": "3cbba25d74a1e6697a759d9e39a6250277ad4f736f4df3a66b707d84d5dd56f5",
+                "size": 5780
+            },
+            {
+                "path": "2026/11/rye-loaf-768x512.jpg",
+                "sha256": "059c8d5e3e42be182c9cb755276c3dd3296fbb68812c38998b2f591327329bd6",
+                "size": 8611
+            },
+            {
+                "path": "2026/11/rye-loaf.jpg",
+                "sha256": "c54fb7012f6f86cc36a0ea198e16a7eab0d8c96375c8beecffc3ee4a94cc3b48",
+                "size": 19327
+            },
+            {
+                "path": "2026/11/shop-front-100x100.jpg",
+                "sha256": "3ceeba3ec4b2ed83ff831442f6da862aea971a67617282567ad0e848a7bd027b",
+                "size": 936
+            },
+            {
+                "path": "2026/11/shop-front-1024x683.jpg",
+                "sha256": "5bfd7b386b7edcbe37dbe36f86ad9b928885733b18c3831449cde4a72cb79f5d",
+                "size": 13981
+            },
+            {
+                "path": "2026/11/shop-front-150x150.jpg",
+                "sha256": "a33f7d3c22ffc237f126d321e79671bc4d0657344d9f5b67f0310978cdcb5960",
+                "size": 1206
+            },
+            {
+                "path": "2026/11/shop-front-300x200.jpg",
+                "sha256": "734237b119da9b9d75f0e0d0b555b07df1b8309330884029768699dab7bd3aa5",
+                "size": 1967
+            },
+            {
+                "path": "2026/11/shop-front-300x300.jpg",
+                "sha256": "96571ac51963d16e179bdf4e62eb1b02d77e9f4dadd7b87f8486897e888ec106",
+                "size": 2460
+            },
+            {
+                "path": "2026/11/shop-front-600x400.jpg",
+                "sha256": "0f768bd09affa26870d73c052aa7297bd2b8aba34ee3c93b01aad4206d4459f2",
+                "size": 5774
+            },
+            {
+                "path": "2026/11/shop-front-768x512.jpg",
+                "sha256": "283432c687f52e6e8b2efb656737293cb8d24b39c62e2cf996e1210653658494",
+                "size": 8633
+            },
+            {
+                "path": "2026/11/shop-front.jpg",
+                "sha256": "068867b97cd206ad3ef2652da3c44ebd1b7120823fd29e2fc3f292c1c7ed367b",
+                "size": 19656
+            },
+            {
+                "path": "2026/11/sourdough-loaf-100x100.jpg",
+                "sha256": "31836c0c60f76a56720d6e9948fbfd312a98dcd65fc7d611ad38a665f4b23f42",
+                "size": 954
+            },
+            {
+                "path": "2026/11/sourdough-loaf-1024x683.jpg",
+                "sha256": "91ee1885b500d5b248ff906fba41ee1ce6f21e4743606ab0f32874a37fb22180",
+                "size": 14452
+            },
+            {
+                "path": "2026/11/sourdough-loaf-150x150.jpg",
+                "sha256": "6a000c03b266e26d26ef705081c19daebfd68c26112fcbe8266c7cf260c8cfdf",
+                "size": 1234
+            },
+            {
+                "path": "2026/11/sourdough-loaf-300x200.jpg",
+                "sha256": "f85b6e0037ac2902c39b126b5cf7127d91bf3c8c707c09eef9b4bad0ae56c51a",
+                "size": 2034
+            },
+            {
+                "path": "2026/11/sourdough-loaf-300x300.jpg",
+                "sha256": "1a73b1e08be11673ae41b796ebc2504a74ed0006844b12b5717dfd021ab133be",
+                "size": 2546
+            },
+            {
+                "path": "2026/11/sourdough-loaf-600x400.jpg",
+                "sha256": "cfc363d22318dbbabda43273f82aeadf904dcaf0fa5ab3e9aaeb5aa7a1245e9d",
+                "size": 6047
+            },
+            {
+                "path": "2026/11/sourdough-loaf-768x512.jpg",
+                "sha256": "8fb3bc6c9219526a6442a21afb389f85996a38cb7851182e321bab996190eacc",
+                "size": 8984
+            },
+            {
+                "path": "2026/11/sourdough-loaf.jpg",
+                "sha256": "064a2e3ed91d264200bab1cf91bba1f084d1ca6105288a9e29fb172d52dcef3d",
+                "size": 20242
+            },
+            {
+                "path": "2026/11/wedding-cake-100x100.jpg",
+                "sha256": "67f6c530daac46d31b2fb04af6d8dd428f770aa1d9d44da60025c382849f2f83",
+                "size": 936
+            },
+            {
+                "path": "2026/11/wedding-cake-1024x683.jpg",
+                "sha256": "4b03929b9a3c30ada88192806ec2d1b64e480e0dd1c45e416311e4053250a66f",
+                "size": 14071
+            },
+            {
+                "path": "2026/11/wedding-cake-150x150.jpg",
+                "sha256": "137ddff837a7682749191f60fcd8bcda98263849d1f6fc684148476fc5dc217b",
+                "size": 1200
+            },
+            {
+                "path": "2026/11/wedding-cake-300x200.jpg",
+                "sha256": "d04e0bc08bbfc6df99bdfc594e945e5bc1e9a0137717f412bebf4751fdcb50ca",
+                "size": 1982
+            },
+            {
+                "path": "2026/11/wedding-cake-300x300.jpg",
+                "sha256": "b267d8d01b2244fed37b8a1140362f94f2aea0a897600ee3b686ddcc4d25e939",
+                "size": 2473
+            },
+            {
+                "path": "2026/11/wedding-cake-600x400.jpg",
+                "sha256": "5ac789f270cf7d8c314788a4854e303a9db6dec4ee07c7a3e22e971f8fb46faa",
+                "size": 5869
+            },
+            {
+                "path": "2026/11/wedding-cake-768x512.jpg",
+                "sha256": "a400906410171a801bc3328a73c9b405fd4cef99f40e6d6d304975c7d4b70ba5",
+                "size": 8688
+            },
+            {
+                "path": "2026/11/wedding-cake.jpg",
+                "sha256": "39d1191cd3e069692ff4bbaae4973c087e9eb056b099543c6dd36f59cb960e59",
+                "size": 19479
+            },
+            {
+                "path": "wc-logs/index.html",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "size": 0
+            },
+            {
+                "path": "wc-logs/transactional-emails-2026-12-16-c9f213d11157d829300b984695b74a42.log",
+                "sha256": "c92ec1b920f50869dee673883440562b0118174baaa91b3e48c3a5fd68d398da",
+                "size": 9303
+            },
+            {
+                "path": "woocommerce-placeholder-1024x1024.webp",
+                "sha256": "2c839d3f821dafe6e8c21d7f7c838afd07c33f754bb1b8754466828a925a2943",
+                "size": 6032
+            },
+            {
+                "path": "woocommerce-placeholder-150x150.webp",
+                "sha256": "2d39be33a2d98bef0612f9ae023deff71db353ceb75079913b04095a24c27b10",
+                "size": 662
+            },
+            {
+                "path": "woocommerce-placeholder-300x300.webp",
+                "sha256": "cdc6efeb4c86887fadb9089f4f16a1981517d2008febacb020dd48b9025494ce",
+                "size": 1362
+            },
+            {
+                "path": "woocommerce-placeholder-768x768.webp",
+                "sha256": "30044cba079c59b178ad4ad9d1c9a6bdd7c359e6417f736a472f43a6edce7856",
+                "size": 4240
+            },
+            {
+                "path": "woocommerce-placeholder.webp",
+                "sha256": "019e9beec61c9ee5b6009335c7846816452e1e3b420d2bb9e50327681dfade19",
+                "size": 9892
+            },
+            {
+                "path": "woocommerce_uploads/index.html",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "size": 0
+            }
+        ],
+        "attachments_missing": []
+    },
+    "url_hosts": {
+        "automattic.com": 1,
+        "downloads.wordpress.org": 8,
+        "gravatar.com": 1,
+        "rpc.pingomatic.com": 1,
+        "social.example.net": 12,
+        "wordpress.org": 5,
+        "www.new-shop.example.test": 62
+    },
+    "url_scan": {
+        "old_hosts": [
+            "old-shop.example.test"
+        ],
+        "values_scanned": 3647
+    },
+    "url_refs": [],
+    "serialized": {
+        "checked": 142,
+        "broken_total": 3,
+        "broken": [
+            {
+                "location": "options.option_value",
+                "key": "wpmv_demo_settings",
+                "id": "358",
+                "bytes": 311,
+                "hosts": [
+                    "www.new-shop.example.test"
+                ],
+                "error": {
+                    "offset": 16,
+                    "declared": 74,
+                    "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+                    "actual": 78,
+                    "delta": 4
+                }
+            },
+            {
+                "location": "options.option_value",
+                "key": "theme_mods_ipsum",
+                "id": "359",
+                "bytes": 186,
+                "hosts": [
+                    "www.new-shop.example.test"
+                ],
+                "error": {
+                    "offset": 25,
+                    "declared": 74,
+                    "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+                    "actual": 78,
+                    "delta": 4
+                }
+            },
+            {
+                "location": "postmeta.meta_value",
+                "key": "_wpmv_map_settings",
+                "id": "42",
+                "bytes": 171,
+                "hosts": [
+                    "www.new-shop.example.test"
+                ],
+                "error": {
+                    "offset": 17,
+                    "declared": 33,
+                    "message": "string declares 33 bytes but the closing quote is not there; the text runs 37 bytes (+4)",
+                    "actual": 37,
+                    "delta": 4
+                }
+            }
+        ]
+    },
+    "mojibake": {},
+    "users": {
+        "total": 12,
+        "roles": {
+            "administrator": 1,
+            "customer": 8,
+            "editor": 2,
+            "shop_manager": 1
+        }
+    },
+    "cron": {
+        "recurring": {
+            "action_scheduler_run_queue": 1,
+            "delete_expired_transients": 1,
+            "jetpack_clean_nonces": 1,
+            "jetpack_v2_heartbeat": 1,
+            "recovery_mode_clean_expired_keys": 1,
+            "wc_admin_process_orders_milestone": 1,
+            "wp_delete_temp_updater_backups": 1,
+            "wp_privacy_delete_old_export_files": 1,
+            "wp_privacy_personal_data_cleanup_requests": 1,
+            "wp_scheduled_delete": 1,
+            "wp_site_health_scheduled_check": 1,
+            "wp_update_plugins": 1,
+            "wp_update_themes": 1,
+            "wp_update_user_counts": 1,
+            "wp_version_check": 1,
+            "wpmv_nightly_report": 1
+        },
+        "single": 2
+    },
+    "plugins": {
+        "active": {
+            "woocommerce/woocommerce.php": "11.3.2"
+        },
+        "mu": {
+            "wpmv-redirects.php": "1.0.0"
+        },
+        "dropins": []
+    },
+    "theme": {
+        "stylesheet": "ipsum",
+        "template": "ipsum",
+        "version": "1.0"
+    },
+    "woocommerce": {
+        "version": "11.3.2",
+        "order_counts": {
+            "wc-cancelled": 1,
+            "wc-completed": 14,
+            "wc-on-hold": 2,
+            "wc-pending": 1,
+            "wc-processing": 4,
+            "wc-refunded": 1
+        },
+        "hpos": {
+            "enabled": true,
+            "sync": true,
+            "orders_table": 23,
+            "legacy_posts": 23,
+            "placeholders": 0,
+            "missing_in_posts": 0,
+            "missing_in_orders_table": 0
+        },
+        "subscriptions": {
+            "wc-active": 3,
+            "wc-cancelled": 1,
+            "wc-on-hold": 1
+        }
+    }
+}
