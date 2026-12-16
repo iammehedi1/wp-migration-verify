@@ -42,10 +42,16 @@ expect(all(r["error"].get("delta") == 4 for r in naive_scan["rows"] if "delta" i
 
 naive = checks("compare-naive")["serialized_integrity"]
 nkeys = {r["key"] for r in naive["rows"] if r["new"]}
-expect(naive["status"] == "fail" and {"wpmv_demo_settings", "widget_text", "_wpmv_map_settings"} <= nkeys,
-       f"compare flags {len(nkeys)} broken keys after import")
+expect(naive["status"] == "fail" and {"wpmv_demo_settings", "_wpmv_map_settings"} <= nkeys
+       and any(k.startswith("theme_mods_") for k in nkeys), f"compare flags {len(nkeys)} broken keys after import")
 view = json.loads((OUT / "naive-wordpress-view.json").read_text())
-expect(view["wpmv_demo_settings"].startswith("false"), "WordPress itself reads the corrupted option as false")
+expect(view["wpmv_demo_settings"] == "false (option unreadable)", "WordPress itself reads the corrupted option as false")
+# widget_text was broken in the dump (scan-dump lists it) but WordPress rewrote it with an empty default on first
+# load after import: the widget content is gone and the stored value is valid again. Only the pre-import scan sees it.
+widget = view["widget_text"]
+expect("widget_text" in keys and "widget_text" not in nkeys and isinstance(widget, dict)
+       and not any(isinstance(v, dict) and v.get("text") for v in widget.values()),
+       "widget_text: broken in the dump, silently reset by WordPress after import (only scan-dump catches it)")
 
 drift = checks("compare-drift")
 for cid in ("media", "database", "critical_settings", "cron", "woocommerce_orders", "woocommerce_hpos",

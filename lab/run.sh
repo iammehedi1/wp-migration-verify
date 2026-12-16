@@ -89,7 +89,7 @@ sed "s/$OLD_HOST/$NEW_HOST/g" "$OUT/source.sql" > "$OUT/naive.sql"
 timed scan-naive-dump expect 1 scan-naive-dump scan-dump "$OUT/naive.sql" --old-domain "$OLD_HOST"
 import_new naive.sql
 # What WordPress itself now returns for the options the sed run touched.
-new wp eval '$o=[];foreach(["wpmv_demo_settings","widget_text","theme_mods_".get_stylesheet()] as $k){$v=get_option($k);$o[$k]=$v===false?"false (option unreadable)":"readable";}echo wp_json_encode($o,JSON_PRETTY_PRINT);' \
+new wp eval '$o=[];foreach(["wpmv_demo_settings","widget_text","theme_mods_".get_stylesheet()] as $k){$v=get_option($k);$o[$k]=$v===false?"false (option unreadable)":$v;}echo wp_json_encode($o,JSON_PRETTY_PRINT);' \
   | tee "$OUT/naive-wordpress-view.json"
 new wp eval-file /exporter/export-manifest.php "old-host=$OLD_HOST" > "$OUT/target-naive.json"
 expect 1 compare-naive compare "$OUT/source.json" "$OUT/target-naive.json"
