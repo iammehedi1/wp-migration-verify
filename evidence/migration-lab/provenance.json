@@ -1,0 +1,9 @@
+{
+  "produced_by": "lab/run.sh in .github/workflows/lab.yml",
+  "run_url": "https://github.com/iammehedi1/wp-migration-verify/actions/runs/49789509555",
+  "commit": "293ece55ad0134c2434996d09454b7a3fc23c479",
+  "date": "2026-12-16",
+  "runner": "GitHub Actions ubuntu-latest, Docker Compose",
+  "content": "Fictional seed data (lab/seed.php) on throwaway containers. Manifests and reports are unedited tool output; SQL dumps were not kept (reproducible, large).",
+  "versions": {"wordpress":"7.2","woocommerce":"11.3.2","php":"8.3.37","db":"11.4.14-MariaDB-ubu2404"}
+}

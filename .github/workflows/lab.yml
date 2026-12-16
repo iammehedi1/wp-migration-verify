@@ -1,0 +1,40 @@
+name: Migration lab
+
+# A real migration between two WordPress containers (clean, naive sed, incomplete) and the
+# tool's verdict on each. Docker is only available here, not on the maintainer's machine.
+on:
+  push:
+    branches: [main, "lab/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  migration-lab:
+    # Real migration between two WordPress containers: clean, naive sed, incomplete. Docker: CI only.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - run: bash lab/run.sh
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose -f lab/compose.yaml logs --tail=200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: migration-lab
+          path: .tmp/lab/
+          if-no-files-found: ignore
+      - name: Tear down
+        if: always()
+        run: docker compose -f lab/compose.yaml down -v

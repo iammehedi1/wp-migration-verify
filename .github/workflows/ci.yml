@@ -9,8 +9,33 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[dev]'
+      - name: ruff
+        run: ruff check src tests scripts lab
+      - name: mypy --strict
+        run: mypy --strict src
+      - name: shellcheck
+        run: shellcheck lab/*.sh
+      - name: php -l (exporter, lab)
+        run: for f in exporter/*.php lab/*.php; do php -l "$f"; done
+      - name: PHPStan (exporter, WordPress + WooCommerce stubs)
+        working-directory: tools/phpstan
+        run: composer install --no-interaction --no-progress && vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
   test:
+    # PHP comes with the ubuntu-latest image; the differential tests use it as the oracle.
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -20,41 +45,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: php --version
       - run: pip install -e '.[test]'
-      - run: pytest -v
-      - name: Build preview (asserts CLI exit codes 0/1/2 on fixtures)
+      - run: pytest -q -ra
+      - name: Build the Pages site (runs the CLI on fixtures and evidence)
         run: python scripts/build_site.py _site
-
-  exporter:
-    # WP-CLI exporter against a real WordPress + WooCommerce + MariaDB. CI only (no local Docker).
-    runs-on: ubuntu-latest
-    services:
-      db:
-        image: mariadb:11
-        env:
-          MARIADB_ROOT_PASSWORD: ci-only-root
-          MARIADB_DATABASE: wp
-          MARIADB_USER: wp
-          MARIADB_PASSWORD: ci-only-wp
-        ports: ["3306:3306"]
-        options: >-
-          --health-cmd="healthcheck.sh --connect --innodb_initialized"
-          --health-interval=5s --health-timeout=5s --health-retries=20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.3"
-          extensions: mysqli
-          tools: wp-cli
-      - run: pip install -e .
-      - run: bash scripts/ci-exporter.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: exporter-manifests
-          path: .tmp/exporter/*.json
-          if-no-files-found: ignore

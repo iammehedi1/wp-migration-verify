@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "id": "serialized_integrity",
+      "rows": [],
+      "status": "pass",
+      "summary": "all 142 serialized values unserialize",
+      "title": "Serialized PHP values",
+      "total": 0
+    },
+    {
+      "guid_references": 59,
+      "id": "old_domain_urls",
+      "rows": [],
+      "status": "pass",
+      "summary": "no references to old-shop.example.test; 59 in posts.guid ignored (GUIDs keep the old host)",
+      "title": "Old-domain references"
+    },
+    {
+      "id": "mojibake",
+      "rows": [],
+      "status": "pass",
+      "summary": "no double-encoded UTF-8 in 4,395 text values",
+      "title": "Double-encoded UTF-8"
+    },
+    {
+      "id": "dump_parse",
+      "rows": [],
+      "status": "pass",
+      "summary": "1,937 rows in 25 tables from 25 INSERT statements",
+      "title": "Dump parsing"
+    }
+  ],
+  "command": "scan-dump",
+  "exit_code": 0,
+  "input": {
+    "bytes": 331878,
+    "old_hosts": [
+      "old-shop.example.test"
+    ],
+    "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/target-clean.sql",
+    "sha256": "05154572cafc062c13a1ce657d9a5ab8c53612ead941e24c67092529cd3558e4",
+    "table_prefix": "wp_"
+  },
+  "report_version": 2,
+  "result": "match",
+  "stats": {
+    "insert_statements": 25,
+    "lines": 3801,
+    "rows": 1937,
+    "serialized_values": 142,
+    "string_values": 4395,
+    "tables": 25
+  },
+  "strict": false,
+  "tool": "wp-migration-verify",
+  "tool_version": "0.2.0",
+  "totals": {
+    "fail": 0,
+    "pass": 4,
+    "skipped": 0,
+    "warn": 0
+  }
+}

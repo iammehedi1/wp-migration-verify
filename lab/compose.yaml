@@ -1,0 +1,63 @@
+# Two independent WordPress sites, each with its own MariaDB server, for the CI migration lab.
+# CI only (GitHub Actions has Docker). Ports bind to 127.0.0.1 in the 10380-10381 range.
+# Every password here is a throwaway value for a disposable CI container.
+name: wp-migration-verify
+
+x-db: &db
+  image: mariadb:11.4
+  environment:
+    MARIADB_ROOT_PASSWORD: lab-root
+    MARIADB_DATABASE: wp
+    MARIADB_USER: wp
+    MARIADB_PASSWORD: lab-wp
+  healthcheck:
+    test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+    interval: 3s
+    timeout: 5s
+    retries: 40
+
+x-wp-env: &wp-env
+  # No WP-Cron on page loads: scheduled events stay put, so cron counts are deterministic.
+  WORDPRESS_CONFIG_EXTRA: "define('DISABLE_WP_CRON', true);"
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: lab-wp
+  WORDPRESS_DB_NAME: wp
+
+services:
+  db-old:
+    <<: *db
+  db-new:
+    <<: *db
+
+  wp-old:
+    image: wordpress:${WP_IMAGE_TAG:-php8.3-apache}
+    depends_on: { db-old: { condition: service_healthy } }
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-old }
+    volumes: ["old-html:/var/www/html"]
+    ports: ["127.0.0.1:10380:80"]
+  wp-new:
+    image: wordpress:${WP_IMAGE_TAG:-php8.3-apache}
+    depends_on: { db-new: { condition: service_healthy } }
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-new }
+    volumes: ["new-html:/var/www/html"]
+    ports: ["127.0.0.1:10381:80"]
+
+  # WP-CLI next to each site. uid 33 matches www-data in the apache image, so uploads stay writable.
+  cli-old:
+    image: wordpress:cli-${CLI_PHP:-php8.3}
+    user: "33:33"
+    depends_on: [wp-old]
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-old, HOME: /tmp }
+    volumes: ["old-html:/var/www/html", "./:/lab:ro", "../exporter:/exporter:ro", "../.tmp/lab:/out"]
+    profiles: ["cli"]
+  cli-new:
+    image: wordpress:cli-${CLI_PHP:-php8.3}
+    user: "33:33"
+    depends_on: [wp-new]
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-new, HOME: /tmp }
+    volumes: ["new-html:/var/www/html", "./:/lab:ro", "../exporter:/exporter:ro", "../.tmp/lab:/out"]
+    profiles: ["cli"]
+
+volumes:
+  old-html:
+  new-html:

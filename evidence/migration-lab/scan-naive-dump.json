@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "id": "serialized_integrity",
+      "rows": [
+        {
+          "bytes": 172,
+          "error": {
+            "actual": 69,
+            "declared": 65,
+            "delta": 4,
+            "message": "string declares 65 bytes but the closing quote is not there; the text runs 69 bytes (+4)",
+            "offset": 52
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "78",
+          "key": "widget_text",
+          "line": 580,
+          "location": "options.option_value"
+        },
+        {
+          "bytes": 311,
+          "error": {
+            "actual": 78,
+            "declared": 74,
+            "delta": 4,
+            "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+            "offset": 16
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "358",
+          "key": "wpmv_demo_settings",
+          "line": 848,
+          "location": "options.option_value"
+        },
+        {
+          "bytes": 186,
+          "error": {
+            "actual": 78,
+            "declared": 74,
+            "delta": 4,
+            "message": "string declares 74 bytes but the closing quote is not there; the text runs 78 bytes (+4)",
+            "offset": 25
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "359",
+          "key": "theme_mods_ipsum",
+          "line": 849,
+          "location": "options.option_value"
+        },
+        {
+          "bytes": 171,
+          "error": {
+            "actual": 37,
+            "declared": 33,
+            "delta": 4,
+            "message": "string declares 33 bytes but the closing quote is not there; the text runs 37 bytes (+4)",
+            "offset": 17
+          },
+          "hosts": [
+            "www.new-shop.example.test"
+          ],
+          "id": "42",
+          "key": "_wpmv_map_settings",
+          "line": 931,
+          "location": "postmeta.meta_value"
+        }
+      ],
+      "status": "fail",
+      "summary": "4 of 142 serialized values no longer unserialize",
+      "title": "Serialized PHP values",
+      "total": 4
+    },
+    {
+      "guid_references": 0,
+      "id": "old_domain_urls",
+      "rows": [],
+      "status": "pass",
+      "summary": "no references to old-shop.example.test",
+      "title": "Old-domain references"
+    },
+    {
+      "id": "mojibake",
+      "rows": [],
+      "status": "pass",
+      "summary": "no double-encoded UTF-8 in 4,395 text values",
+      "title": "Double-encoded UTF-8"
+    },
+    {
+      "id": "dump_parse",
+      "rows": [],
+      "status": "pass",
+      "summary": "1,937 rows in 25 tables from 25 INSERT statements",
+      "title": "Dump parsing"
+    }
+  ],
+  "command": "scan-dump",
+  "exit_code": 1,
+  "input": {
+    "bytes": 332114,
+    "old_hosts": [
+      "old-shop.example.test"
+    ],
+    "path": "/home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/naive.sql",
+    "sha256": "9ceb5feb847736972a95d325fc10b778694ee5a8e7c086a4a75f8f984ccd2fea",
+    "table_prefix": "wp_"
+  },
+  "report_version": 2,
+  "result": "differences",
+  "stats": {
+    "insert_statements": 25,
+    "lines": 3801,
+    "rows": 1937,
+    "serialized_values": 142,
+    "string_values": 4395,
+    "tables": 25
+  },
+  "strict": false,
+  "tool": "wp-migration-verify",
+  "tool_version": "0.2.0",
+  "totals": {
+    "fail": 1,
+    "pass": 3,
+    "skipped": 0,
+    "warn": 0
+  }
+}

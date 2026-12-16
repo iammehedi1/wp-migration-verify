@@ -1,0 +1,45 @@
+wp-migration-verify crawl: DIFFERENCES FOUND (exit 1)
+old     http://old-shop.example.test
+new     http://www.new-shop.example.test
+sample  29 of 29 sitemap URLs from http://old-shop.example.test/wp-sitemap.xml, plus 5 listed paths
+
+[FAIL] HTTP status: 3 of 34 pages differ
+       /old-menu/
+       /trade/
+       /find-us/
+[FAIL] Redirect targets: 3 of 34 pages differ
+       /old-menu/
+       /trade/
+       /find-us/
+[PASS] Page titles: all 34 sampled pages match
+[PASS] Canonical URLs: all 34 sampled pages match
+[FAIL] Robots meta: 26 of 34 pages differ
+       /
+       /about-us/
+       /author/labadmin/
+       /bake-day-1/
+       /bake-day-10/
+       /bake-day-11/
+       /bake-day-12/
+       /bake-day-2/
+       /bake-day-3/
+       /bake-day-4/
+       /bake-day-5/
+       /bake-day-6/
+       ... 14 more (see --format json)
+[PASS] Old host in new HTML: no sampled new page mentions the old host
+
+  /: new page is noindex
+  /about-us/: new page is noindex
+  /author/labadmin/: new page is noindex
+  /bake-day-1/: new page is noindex
+  /bake-day-10/: new page is noindex
+  /bake-day-11/: new page is noindex
+  /bake-day-12/: new page is noindex
+  /bake-day-2/: new page is noindex
+  /bake-day-3/: new page is noindex
+  /bake-day-4/: new page is noindex
+  /bake-day-5/: new page is noindex
+  /bake-day-6/: new page is noindex
+
+3 passed, 0 warnings, 3 failed, 0 skipped

@@ -1,0 +1,13 @@
+wp-migration-verify crawl: VERIFIED MATCH (exit 0)
+old     http://old-shop.example.test
+new     http://www.new-shop.example.test
+sample  29 of 29 sitemap URLs from http://old-shop.example.test/wp-sitemap.xml, plus 5 listed paths
+
+[PASS] HTTP status: all 34 sampled pages match
+[PASS] Redirect targets: all 34 sampled pages match
+[PASS] Page titles: all 34 sampled pages match
+[PASS] Canonical URLs: all 34 sampled pages match
+[PASS] Robots meta: all 34 sampled pages match
+[PASS] Old host in new HTML: no sampled new page mentions the old host
+
+6 passed, 0 warnings, 0 failed, 0 skipped

@@ -1,0 +1,7 @@
+Table	Column	Replacements	Type
+wp_options	option_value	7	PHP
+wp_postmeta	meta_value	2	PHP
+wp_posts	post_content	18	SQL
+wp_users	user_url	1	SQL
+wp_wc_product_download_directories	url	1	SQL
+Success: Made 29 replacements.

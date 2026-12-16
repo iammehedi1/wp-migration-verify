@@ -1,0 +1,21 @@
+wp-migration-verify compare: VERIFIED MATCH (exit 0)
+source  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source.json  http://old-shop.example.test  sha256:5d45ffc1f7d7
+target  /home/runner/work/wp-migration-verify/wp-migration-verify/.tmp/lab/source-again.json  http://old-shop.example.test  sha256:6f22f96c0a7c
+
+[PASS] Site URLs (home, siteurl): same host old-shop.example.test; home and siteurl consistent
+[PASS] Critical settings: all 11 settings match
+[PASS] Tables, engines, charsets: all 53 tables present with the same engine and collation
+[PASS] Table row counts: all 53 tables have the same row count
+[PASS] Content counts: all 6 content types match (59 items)
+[PASS] Serialized PHP values: all 142 serialized values unserialize on the target
+[PASS] Double-encoded UTF-8: no double-encoded UTF-8 found
+[SKIP] Old-domain references: source and target share a host; pass --old-domain to check another host
+[PASS] Uploads: all 57 source files present (361,310 bytes); sizes match, 57 checksums compared
+[PASS] WooCommerce orders: all 6 order statuses match (23 orders)
+[PASS] WooCommerce order storage (HPOS): both sides use HPOS with sync; order tables consistent
+[PASS] WooCommerce subscriptions: all 3 subscription statuses match (5)
+[PASS] Users and roles: all 12 users and 4 roles match
+[PASS] WP-Cron events: all 16 recurring hooks scheduled
+[PASS] Plugins and theme: all 1 active plugins and the theme match
+
+14 passed, 0 warnings, 0 failed, 1 skipped

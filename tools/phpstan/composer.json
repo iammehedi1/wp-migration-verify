@@ -1,0 +1,11 @@
+{
+    "name": "wp-migration-verify/phpstan",
+    "description": "Static analysis for exporter/export-manifest.php (dev only, not shipped).",
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "php-stubs/wordpress-stubs": "^6.7",
+        "php-stubs/woocommerce-stubs": "^9.4",
+        "php-stubs/wp-cli-stubs": "^2.11"
+    },
+    "config": { "sort-packages": true }
+}

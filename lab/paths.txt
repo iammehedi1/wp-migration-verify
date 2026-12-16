@@ -1,0 +1,6 @@
+# Extra paths for the lab crawl: redirect sources, a search, a 404.
+/old-menu/
+/trade/
+/find-us/
+/?s=croissant
+/no-such-page/
