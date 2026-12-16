@@ -111,6 +111,7 @@ def test_large_dump_streams_in_bounded_memory(tmp_path):
             fh.write(f"INSERT INTO `wp_postmeta` VALUES {vals};\n".encode())
     code, out, _ = run("scan-dump", p, "--old-domain", OLD, "--json")
     r = json.loads(out)
+    assert code == 1
     assert r["stats"]["rows"] == 20000 and r["stats"]["serialized_values"] == 20000
     assert checks(r)["serialized_integrity"]["total"] == 20000  # s:22 but the URL is 29 bytes
     assert len(checks(r)["serialized_integrity"]["rows"]) == 200  # listing is capped

@@ -8,6 +8,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 2 );
 }
+ini_set( 'memory_limit', '1024M' ); // GD image work in a CLI process; the lab container only
 global $wpdb;
 $base = wp_upload_dir( null, false )['basedir'];
 
