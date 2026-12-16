@@ -1,8 +1,8 @@
 # Release notes
 
-## Unreleased
+## 0.2.1 (2026-12-17)
 
-Fixes from the pre-release audit and their regression tests are listed under `Unreleased` in `CHANGELOG.md`. No release has been cut or CI run recorded for them yet.
+Fixes from the pre-release audit and their regression tests are listed under 0.2.1 in `CHANGELOG.md`. CI, the migration lab and the Pages deploy passed on commit 209dbf1, which contains all of them.
 
 ## 0.2.0 (2026-12-16)
 

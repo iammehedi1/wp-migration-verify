@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 2 );
 }
 
-const WPMV_EXPORTER_VERSION = '0.2.0';
+const WPMV_EXPORTER_VERSION = '0.2.1';
 const WPMV_BATCH            = 100;
 const WPMV_MAX_LISTED       = 500;
 

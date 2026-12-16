@@ -19,7 +19,7 @@ A text search-replace on a SQL dump changes string lengths inside PHP serialized
 Python 3.10+, standard library only.
 
 ```sh
-pipx install git+https://github.com/iammehedi1/wp-migration-verify@v0.2.0
+pipx install git+https://github.com/iammehedi1/wp-migration-verify@v0.2.1
 ```
 
 Export a manifest on each site with WP-CLI (read-only), then compare:

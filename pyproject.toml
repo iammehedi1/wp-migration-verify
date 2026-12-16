@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wp-migration-verify"
-version = "0.2.0"
+version = "0.2.1"
 description = "Prove a WordPress migration is complete: broken serialized data, old-domain URLs in every encoding, uploads, WooCommerce HPOS, crawl old vs new before DNS."
 readme = "README.md"
 license = "MIT"

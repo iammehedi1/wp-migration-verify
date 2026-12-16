@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, settings
+from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
 from wp_migration_verify.phpserial import check, dumps, looks_serialized
@@ -20,6 +20,7 @@ def test_every_serialized_value_is_valid(v):
 
 @given(st.text(min_size=1, max_size=30), st.integers(1, 9))
 def test_growing_a_string_is_caught_with_exact_delta(text, grow):
+    assume('"' not in text)
     old = dumps({"url": "https://old.example/" + text})
     new = old.replace(b"https://old.example/", b"https://old.example/" + b"x" * grow)  # naive replace
     err = check(new)

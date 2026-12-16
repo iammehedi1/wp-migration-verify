@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from wp_migration_verify import web  # noqa: E402
+from wp_migration_verify import __version__, web  # noqa: E402
 
 
 def test_site_links_resolve_under_subpath(tmp_path):
@@ -61,5 +61,7 @@ def test_committed_evidence_reports_regenerate_identically():
         want = json.loads((ev / f"{name}.json").read_text())
         sd, ss = load(str(ev / "source.json"), "source")
         td, ts = load(str(ev / f"{target}.json"), "target")
-        got = compare(sd, want["inputs"]["source"]["path"], ss, td, want["inputs"]["target"]["path"], ts)
-        assert json.loads(json.dumps(got)) == want, name
+        got = json.loads(json.dumps(compare(sd, want["inputs"]["source"]["path"], ss, td, want["inputs"]["target"]["path"], ts)))
+        assert got.pop("tool_version") == __version__
+        want.pop("tool_version")
+        assert got == want, name
