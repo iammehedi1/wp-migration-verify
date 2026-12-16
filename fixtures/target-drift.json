@@ -1,147 +1,347 @@
 {
-  "schema": "wp-migration-verify/manifest",
-  "schema_version": 1,
-  "generated_at": "2026-11-29T15:05:00Z",
-  "generator": "fixture (fictional data)",
-  "site": {
-    "name": "Juniper Lane Bakery (fictional)",
-    "home_url": "https://shop.juniperlane.example.net"
-  },
   "content_counts": {
-    "attachment": 22,
+    "attachment": 408,
     "nav_menu_item": 18,
     "page": 12,
-    "post": 84,
+    "post": 82,
     "product": 41,
+    "shop_coupon": 6,
     "wp_block": 3
   },
-  "media": [
-    {
-      "path": "2023/01/baguette-rack.jpg",
-      "sha256": "56177b9e74c30bdd73fa1e322518fa56897412bb036db1222b98e742f954f017",
-      "size": 143028
+  "cron": {
+    "recurring": {
+      "action_scheduler_run_queue": 1,
+      "delete_expired_transients": 1,
+      "wc_cleanup_sessions": 1,
+      "woocommerce_cleanup_logs": 1,
+      "wp_scheduled_delete": 1,
+      "wp_update_plugins": 1
     },
-    {
-      "path": "2023/01/logo-mark.svg",
-      "sha256": "28a172ae02490b90b8469b7a25ea4ce42a3f6441ffb3022387693a91d8338b83",
-      "size": 206380
-    },
-    {
-      "path": "2023/01/sourdough-boule.jpg",
-      "sha256": "e0105d061d5c597e918e57e007a04155093a6e376b54c1ab7884172542e4185c",
-      "size": 48000
-    },
-    {
-      "path": "2023/04/croissant-tray.jpg",
-      "sha256": "7d219f29a2c79f202996b72bc2d2d792e448552df81ce02f1c42bcaa4c3f62b0",
-      "size": 71757
-    },
-    {
-      "path": "2023/04/menu-autumn.jpg",
-      "sha256": "69eb118bdbaccc49953a9ea9c81fc80351ad2be60d3f6e3f69e19bcb9de47f9c",
-      "size": 166785
-    },
-    {
-      "path": "2023/07/lemon-tart.jpg",
-      "sha256": "98052cd8f6f24ce7b0e7c696fa482827707eab463b5681902c008a533906d3e3",
-      "size": 95514
-    },
-    {
-      "path": "2023/07/pretzel.jpg",
-      "sha256": "7a3d054bbd84c3fe2773b0dc6f554cf416ad8ea66dd4b3c98ebb86908c36c77f",
-      "size": 190542
-    },
-    {
-      "path": "2023/10/gift-card.jpg",
-      "sha256": "4e661d96ed83a5f167fade95815ea1d2a39a8e6d186bb556d619095cf76bec91",
-      "size": 214299
-    },
-    {
-      "path": "2024/02/cinnamon-knot.jpg",
-      "sha256": "77eb27bc6ef488ff96e48a027594133b59d5ef824143352d23ec0e7ee8105c0d",
-      "size": 150947
-    },
-    {
-      "path": "2024/05/delivery-van.jpg",
-      "sha256": "5615dfc65120151390944452d6c65f175895250bf2c8d183992f9ae12bcddebf",
-      "size": 174704
-    },
-    {
-      "path": "2024/05/olive-focaccia.jpg",
-      "sha256": "d0ccba2817d69d697564243f3acf82e405c7d3b8f4041cadb4d74eeaf6830d03",
-      "size": 79676
-    },
-    {
-      "path": "2024/08/brioche.jpg",
-      "sha256": "e70562c5aa8059ba4535307d9b5021a61a98a298e51ce9ba140f5e53154b3c69",
-      "size": 198461
-    },
-    {
-      "path": "2024/08/storefront-morning.jpg",
-      "sha256": "f2b5768ff68ebc83dd69a9c22dbefc1e6a3d6e1e819cd39bab194b370f29d833",
-      "size": 103433
-    },
-    {
-      "path": "2024/11/holiday-box.jpg",
-      "sha256": "0aba78cf5c176d14e1959c57a2466a0e17ec935c5dd3047986ef485524777be9",
-      "size": 127190
-    },
-    {
-      "path": "2024/11/workshop-class.jpg",
-      "sha256": "428e33ce0c64eed546fd1e47135fbe4458c5d318296296f0f5875881a04965e1",
-      "size": 222218
-    },
-    {
-      "path": "2025/03/cardamom-bun.jpg",
-      "sha256": "4c80410e417d5240627773fef7437ec896a7821bac632d45c0528b56fa4de2bd",
-      "size": 63838
-    },
-    {
-      "path": "2025/03/menu-spring.jpg",
-      "sha256": "0de422bc625d0c76b1cdd51749558542f9aef3f50fd8e4d73759f10b0d4860b7",
-      "size": 158866
-    },
-    {
-      "path": "2025/06/seeded-bagel.jpg",
-      "sha256": "dfe89f1b3d83fede4756a01fd645f1390e6ecd9129551e6e0eff46a015b79a1f",
-      "size": 87595
-    },
-    {
-      "path": "2025/06/starter-jar.jpg",
-      "sha256": "cf37e704e869474c396eb7c39d020e75be77267a94264359cd9d77437ef7bf24",
-      "size": 182623
-    },
-    {
-      "path": "2025/09/team-ovens.jpg",
-      "sha256": "1a25574638304352318952409d8fd5f83d6dafc20a78af45eb07455903d24171",
-      "size": 111352
-    },
-    {
-      "path": "2025/12/map-pin.jpg",
-      "sha256": "0ae13869038b0a8b83614888cbaff5a422be0366d5d8e6b0c215aa8bcb0f05f6",
-      "size": 230137
-    },
-    {
-      "path": "2025/12/wedding-cake.jpg",
-      "sha256": "227b1c2e53cfd4a3dc1cc26c83b9c4fccef2130f905aef3123fdc3dc2c9e4df6",
-      "size": 1024
+    "single": 3
+  },
+  "database": {
+    "charset": "utf8mb4",
+    "collate": "",
+    "tables": {
+      "actionscheduler_actions": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 905
+      },
+      "actionscheduler_logs": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 2716
+      },
+      "commentmeta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 12
+      },
+      "comments": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 140
+      },
+      "links": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 0
+      },
+      "options": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 812
+      },
+      "postmeta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 6598
+      },
+      "posts": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 1984
+      },
+      "term_relationships": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 410
+      },
+      "term_taxonomy": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 64
+      },
+      "termmeta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 20
+      },
+      "terms": {
+        "collation": "utf8mb3_general_ci",
+        "engine": "InnoDB",
+        "rows": 64
+      },
+      "usermeta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 2140
+      },
+      "users": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 106
+      },
+      "wc_order_addresses": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 2472
+      },
+      "wc_orders": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 1236
+      },
+      "wc_orders_meta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 8800
+      },
+      "woocommerce_order_itemmeta": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 27400
+      },
+      "woocommerce_order_items": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 3120
+      },
+      "woocommerce_sessions": {
+        "collation": "utf8mb4_unicode_520_ci",
+        "engine": "InnoDB",
+        "rows": 4
+      }
     }
-  ],
+  },
+  "generated_at": "2026-11-29T16:55:00Z",
+  "generator": "fixture (fictional data)",
+  "media": {
+    "attachments_missing": [
+      "2023/10/flour-sacks.jpg",
+      "2024/02/rye-loaf.jpg"
+    ],
+    "files": [
+      {
+        "path": "2023/01/baguette-rack.jpg",
+        "sha256": "b289845780d45eba43645f1b07c445a8ae770e129059234fb2a7950b0c7544be",
+        "size": 143028
+      },
+      {
+        "path": "2024/02/rye-loaf-300x200.jpg",
+        "sha256": "80737dbc6c5210c35deb9b7d9759cfb8f9201b1df6aa452a0f63f6dcec9aa465",
+        "size": 14310
+      },
+      {
+        "path": "2024/06/summer-menu.pdf",
+        "sha256": "45061463c584d3e6d6c73e9f1931a6d4899a204747b699ed5a67c4e182760c98",
+        "size": 61022
+      },
+      {
+        "path": "2025/03/croissant-tray.jpg",
+        "sha256": "2eb907daf22c18e18472b29a5b2cc02d7a5ddd18ab8649b1aa635ad1abf77a09",
+        "size": 176400
+      },
+      {
+        "path": "2025/03/croissant-tray-1024x683.jpg",
+        "sha256": "b38c6f07a70796e0247fc11948cf45f21b5fc82dc638c518ff2b103cfa70fc69",
+        "size": 88123
+      },
+      {
+        "path": "2025/12/wedding-cake.jpg",
+        "sha256": "7374143d174401b32fb0d5da0abc78d481cf74bb57a851449f73f3bfdab6bc89",
+        "size": 312877
+      },
+      {
+        "path": "2025/12/wedding-cake-768x512.jpg",
+        "sha256": "d94e34109242571da3ce5cccc163774ba147c4664c278310ebbef5a210245a33",
+        "size": 70210
+      },
+      {
+        "path": "2026/11/shop-front.jpg",
+        "sha256": "227b1c2e53cfd4a3dc1cc26c83b9c4fccef2130f905aef3123fdc3dc2c9e4df6",
+        "size": 131072
+      }
+    ],
+    "hash_sample": 1
+  },
+  "mojibake": {
+    "posts.post_content": 6
+  },
+  "plugins": {
+    "active": {
+      "redirection/redirection.php": "5.5.2",
+      "woocommerce/woocommerce.php": "10.3.4",
+      "wordpress-seo/wp-seo.php": "26.4"
+    },
+    "dropins": [],
+    "mu": {}
+  },
+  "schema": "wp-migration-verify/manifest",
+  "schema_version": 2,
+  "serialized": {
+    "broken": [
+      {
+        "bytes": 18311,
+        "error": {
+          "declared": 412,
+          "message": "string declares 412 bytes but the closing quote is not there",
+          "offset": 5120
+        },
+        "hosts": [],
+        "id": "9921",
+        "key": "_transient_feed_0ff4b43bd116a9d8720d689c80e7dfd4",
+        "location": "options.option_value"
+      },
+      {
+        "bytes": 902,
+        "error": {
+          "actual": 63,
+          "declared": 61,
+          "delta": 2,
+          "message": "string declares 61 bytes but the closing quote is not there; the text runs 63 bytes (+2)",
+          "offset": 211
+        },
+        "hosts": [
+          "shop.juniperlane.example.net"
+        ],
+        "id": "141",
+        "key": "widget_text",
+        "location": "options.option_value"
+      },
+      {
+        "bytes": 340,
+        "error": {
+          "actual": 51,
+          "declared": 49,
+          "delta": 2,
+          "message": "string declares 49 bytes but the closing quote is not there; the text runs 51 bytes (+2)",
+          "offset": 44
+        },
+        "hosts": [
+          "shop.juniperlane.example.net"
+        ],
+        "id": "88120",
+        "key": "_jlb_map_settings",
+        "location": "postmeta.meta_value"
+      }
+    ],
+    "broken_total": 3,
+    "checked": 3120
+  },
+  "settings": {
+    "WPLANG": "",
+    "blog_charset": "UTF-8",
+    "blog_public": "0",
+    "default_role": "customer",
+    "gmt_offset": "0",
+    "page_for_posts": "14",
+    "page_on_front": "12",
+    "permalink_structure": "/%postname%/",
+    "show_on_front": "page",
+    "timezone_string": "Europe/London",
+    "users_can_register": "0"
+  },
+  "site": {
+    "db_server": "11.4.4-MariaDB",
+    "home_url": "https://shop.juniperlane.example.net",
+    "multisite": false,
+    "name": "Juniper Lane Bakery (fictional)",
+    "php_version": "8.3.14",
+    "siteurl": "http://shop.juniperlane.example.net",
+    "table_prefix": "wp_",
+    "wp_version": "6.9"
+  },
+  "theme": {
+    "stylesheet": "juniper-child",
+    "template": "storefront",
+    "version": "1.2.0"
+  },
   "url_hosts": {
     "fonts.example.org": 2,
-    "juniperlane-bakery.example.com": 21,
-    "shop.juniperlane.example.net": 389,
-    "www.juniperlane-bakery.example.com": 2
+    "shop.juniperlane.example.net": 4
+  },
+  "url_refs": [
+    {
+      "count": 2,
+      "encoding": "plain",
+      "host": "juniperlane-bakery.example.com",
+      "key": "jlb_footer_settings",
+      "location": "options.option_value"
+    },
+    {
+      "count": 17,
+      "encoding": "json_escaped",
+      "host": "juniperlane-bakery.example.com",
+      "key": "_elementor_data",
+      "location": "postmeta.meta_value"
+    },
+    {
+      "count": 3,
+      "encoding": "url_encoded",
+      "host": "juniperlane-bakery.example.com",
+      "key": "post",
+      "location": "posts.post_content"
+    },
+    {
+      "count": 1,
+      "encoding": "bare",
+      "host": "juniperlane-bakery.example.com",
+      "key": "jlb_cookie_banner",
+      "location": "options.option_value"
+    }
+  ],
+  "url_scan": {
+    "old_hosts": [
+      "juniperlane-bakery.example.com"
+    ],
+    "values_scanned": 41230
+  },
+  "users": {
+    "roles": {
+      "administrator": 3,
+      "customer": 96,
+      "editor": 3,
+      "shop_manager": 3
+    },
+    "total": 105
   },
   "woocommerce": {
+    "hpos": {
+      "enabled": true,
+      "legacy_posts": 1232,
+      "missing_in_orders_table": 0,
+      "missing_in_posts": 1,
+      "orders_table": 1233,
+      "placeholders": 0,
+      "sync": true
+    },
     "order_counts": {
-      "wc-cancelled": 9,
-      "wc-completed": 1339,
-      "wc-failed": 4,
-      "wc-on-hold": 2,
-      "wc-pending": 3,
-      "wc-processing": 7,
-      "wc-refunded": 15
-    }
+      "wc-cancelled": 31,
+      "wc-completed": 1100,
+      "wc-failed": 9,
+      "wc-on-hold": 4,
+      "wc-pending": 12,
+      "wc-processing": 22,
+      "wc-refunded": 55
+    },
+    "subscriptions": {
+      "wc-active": 63,
+      "wc-cancelled": 20,
+      "wc-on-hold": 3,
+      "wc-pending-cancel": 2
+    },
+    "version": "10.3.4"
   }
 }

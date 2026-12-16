@@ -61,6 +61,7 @@ old wp core install --url="$OLD" --title="Juniper Lane Bakery (fictional)" --adm
   --admin_password=lab-only-admin --admin_email=labadmin@example.test --skip-email
 old wp rewrite structure '/%postname%/' --quiet
 old wp plugin install woocommerce --activate --quiet
+old wp eval 'WC_Install::install(); echo "WooCommerce tables installed\n";'
 old wp eval-file /lab/seed.php
 old wp eval 'echo wp_json_encode(["wordpress"=>get_bloginfo("version"),"woocommerce"=>WC_VERSION,"php"=>PHP_VERSION,"db"=>$GLOBALS["wpdb"]->db_server_info()]);' > "$OUT/versions.json"
 cat "$OUT/versions.json"

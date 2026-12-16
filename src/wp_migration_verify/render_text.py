@@ -40,7 +40,7 @@ def _details(c: dict[str, Any]) -> list[str]:
         out = [f"       {r['host']:<30} {r['encoding']:<17} {r['count']:>6,}  {r['location']} {r.get('key') or ''}".rstrip()
                for r in c["rows"]]
         return _more(out, len(out))
-    if cid in ("mojibake",):
+    if cid == "mojibake" and c["rows"] and "location" in c["rows"][0]:  # scan-dump shape
         return _more([f"       {r['location']:<30} {r['count']:>6,}" for r in c["rows"]], len(c["rows"]))
     if cid == "dump_parse":
         return _more([f"       line {r['line']}: {r['message']}" for r in c["rows"]], len(c["rows"]))
@@ -78,7 +78,8 @@ def render_text(report: dict[str, Any]) -> str:
         i = report["inputs"]
         lines.append(f"old     {i['old']}")
         lines.append(f"new     {i['new']}")
-        lines.append(f"sample  {i['sampled']} of {i['discovered']:,} sitemap URLs from {i['sitemap']}")
+        lines.append(f"sample  {i['sampled']} of {i['discovered']:,} sitemap URLs from {i['sitemap']}"
+                     + (f", plus {i['extra_paths']} listed paths" if i.get("extra_paths") else ""))
     lines.append("")
     for c in report["checks"]:
         lines.append(f"[{STATUS_LABEL[c['status']]}] {c['title']}: {c['summary']}")

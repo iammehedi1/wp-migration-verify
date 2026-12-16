@@ -268,9 +268,10 @@ def crawl(old: str, new: str, *, sitemap: str | None = None, n: int = 50, seed: 
     on_site = [u for u in urls if (urlsplit(u).hostname or "").lower() == old_host]
     if len(on_site) < len(urls):
         notes.append(f"{len(urls) - len(on_site)} sitemap URLs on other hosts ignored")
-    picked = sample([*on_site, old], n, seed)
-    paths = [urlunsplit(("", "", urlsplit(u).path or "/", urlsplit(u).query, "")) for u in picked]
-    paths += [p for p in (extra_paths or []) if p not in paths]
+    picked = sample([*on_site, urljoin(old, "/")], n, seed)
+    paths = list(dict.fromkeys(urlunsplit(("", "", urlsplit(u).path or "/", urlsplit(u).query, "")) for u in picked))
+    sampled = len(paths)
+    paths += [p for p in dict.fromkeys(extra_paths or []) if p not in paths]
     old_host_re = re.compile(re.escape(old_host).encode(), re.I) if old_host != urlsplit(new).hostname else re.compile(b"(?!)")
 
     def one(path: str) -> dict[str, Any]:
@@ -280,7 +281,7 @@ def crawl(old: str, new: str, *, sitemap: str | None = None, n: int = 50, seed: 
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         pages = list(pool.map(one, paths))
-    return crawl_report(old, new, sitemap_url, len(on_site), pages, notes, seed)
+    return crawl_report(old, new, sitemap_url, len(on_site), sampled, pages, notes, seed)
 
 
 CRAWL_CHECKS = [
@@ -306,7 +307,7 @@ def read_paths(path: str) -> list[str]:
     return paths
 
 
-def crawl_report(old: str, new: str, sitemap_url: str, discovered: int, pages: list[dict[str, Any]],
+def crawl_report(old: str, new: str, sitemap_url: str, discovered: int, sampled: int, pages: list[dict[str, Any]],
                  notes: list[str], seed: str) -> dict[str, Any]:
     checks = []
     for cid, title, prefixes in CRAWL_CHECKS:
@@ -325,7 +326,7 @@ def crawl_report(old: str, new: str, sitemap_url: str, discovered: int, pages: l
         "tool": "wp-migration-verify", "tool_version": __version__, "report_version": 2, "command": "crawl",
         "result": "differences" if failed else "match", "exit_code": 1 if failed else 0,
         "inputs": {"old": old, "new": new, "sitemap": sitemap_url, "discovered": discovered,
-                   "sampled": len(pages), "seed": seed},
+                   "sampled": sampled, "extra_paths": len(pages) - sampled, "seed": seed},
         "notes": notes,
         "totals": {s: sum(c["status"] == s for c in checks) for s in ("pass", "warn", "fail", "skipped")},
         "checks": checks,

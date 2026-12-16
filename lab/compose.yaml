@@ -47,14 +47,14 @@ services:
     image: wordpress:cli-${CLI_PHP:-php8.3}
     user: "33:33"
     depends_on: [wp-old]
-    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-old, HOME: /tmp }
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-old, HOME: /tmp, WP_CLI_PHP_ARGS: -d memory_limit=1G }
     volumes: ["old-html:/var/www/html", "./:/lab:ro", "../exporter:/exporter:ro", "../.tmp/lab:/out"]
     profiles: ["cli"]
   cli-new:
     image: wordpress:cli-${CLI_PHP:-php8.3}
     user: "33:33"
     depends_on: [wp-new]
-    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-new, HOME: /tmp }
+    environment: { <<: *wp-env, WORDPRESS_DB_HOST: db-new, HOME: /tmp, WP_CLI_PHP_ARGS: -d memory_limit=1G }
     volumes: ["new-html:/var/www/html", "./:/lab:ro", "../exporter:/exporter:ro", "../.tmp/lab:/out"]
     profiles: ["cli"]
 

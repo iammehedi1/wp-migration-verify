@@ -1,0 +1,155 @@
+{
+  "schema": "wp-migration-verify/manifest",
+  "schema_version": 1,
+  "generated_at": "2026-11-29T14:40:00Z",
+  "generator": "fixture (fictional data)",
+  "site": {
+    "name": "Juniper Lane Bakery (fictional)",
+    "home_url": "https://shop.juniperlane.example.net"
+  },
+  "content_counts": {
+    "attachment": 24,
+    "nav_menu_item": 18,
+    "page": 12,
+    "post": 86,
+    "product": 41,
+    "wp_block": 3
+  },
+  "media": [
+    {
+      "path": "2023/01/baguette-rack.jpg",
+      "sha256": "56177b9e74c30bdd73fa1e322518fa56897412bb036db1222b98e742f954f017",
+      "size": 143028
+    },
+    {
+      "path": "2023/01/logo-mark.svg",
+      "sha256": "28a172ae02490b90b8469b7a25ea4ce42a3f6441ffb3022387693a91d8338b83",
+      "size": 206380
+    },
+    {
+      "path": "2023/01/sourdough-boule.jpg",
+      "sha256": "e0105d061d5c597e918e57e007a04155093a6e376b54c1ab7884172542e4185c",
+      "size": 48000
+    },
+    {
+      "path": "2023/04/croissant-tray.jpg",
+      "sha256": "7d219f29a2c79f202996b72bc2d2d792e448552df81ce02f1c42bcaa4c3f62b0",
+      "size": 71757
+    },
+    {
+      "path": "2023/04/menu-autumn.jpg",
+      "sha256": "69eb118bdbaccc49953a9ea9c81fc80351ad2be60d3f6e3f69e19bcb9de47f9c",
+      "size": 166785
+    },
+    {
+      "path": "2023/07/lemon-tart.jpg",
+      "sha256": "98052cd8f6f24ce7b0e7c696fa482827707eab463b5681902c008a533906d3e3",
+      "size": 95514
+    },
+    {
+      "path": "2023/07/pretzel.jpg",
+      "sha256": "7a3d054bbd84c3fe2773b0dc6f554cf416ad8ea66dd4b3c98ebb86908c36c77f",
+      "size": 190542
+    },
+    {
+      "path": "2023/10/flour-sacks.jpg",
+      "sha256": "a085fce5a494ddc82721ec9a998b5609096283bb04b421f0988da2f27c3c1465",
+      "size": 119271
+    },
+    {
+      "path": "2023/10/gift-card.jpg",
+      "sha256": "4e661d96ed83a5f167fade95815ea1d2a39a8e6d186bb556d619095cf76bec91",
+      "size": 214299
+    },
+    {
+      "path": "2024/02/cinnamon-knot.jpg",
+      "sha256": "77eb27bc6ef488ff96e48a027594133b59d5ef824143352d23ec0e7ee8105c0d",
+      "size": 150947
+    },
+    {
+      "path": "2024/02/rye-loaf.jpg",
+      "sha256": "88440b6dd850be0116ac5404ac32f81c98e468df72787b3a8fbac74f7cddb574",
+      "size": 55919
+    },
+    {
+      "path": "2024/05/delivery-van.jpg",
+      "sha256": "5615dfc65120151390944452d6c65f175895250bf2c8d183992f9ae12bcddebf",
+      "size": 174704
+    },
+    {
+      "path": "2024/05/olive-focaccia.jpg",
+      "sha256": "d0ccba2817d69d697564243f3acf82e405c7d3b8f4041cadb4d74eeaf6830d03",
+      "size": 79676
+    },
+    {
+      "path": "2024/08/brioche.jpg",
+      "sha256": "e70562c5aa8059ba4535307d9b5021a61a98a298e51ce9ba140f5e53154b3c69",
+      "size": 198461
+    },
+    {
+      "path": "2024/08/storefront-morning.jpg",
+      "sha256": "f2b5768ff68ebc83dd69a9c22dbefc1e6a3d6e1e819cd39bab194b370f29d833",
+      "size": 103433
+    },
+    {
+      "path": "2024/11/holiday-box.jpg",
+      "sha256": "0aba78cf5c176d14e1959c57a2466a0e17ec935c5dd3047986ef485524777be9",
+      "size": 127190
+    },
+    {
+      "path": "2024/11/workshop-class.jpg",
+      "sha256": "428e33ce0c64eed546fd1e47135fbe4458c5d318296296f0f5875881a04965e1",
+      "size": 222218
+    },
+    {
+      "path": "2025/03/cardamom-bun.jpg",
+      "sha256": "4c80410e417d5240627773fef7437ec896a7821bac632d45c0528b56fa4de2bd",
+      "size": 63838
+    },
+    {
+      "path": "2025/03/menu-spring.jpg",
+      "sha256": "0de422bc625d0c76b1cdd51749558542f9aef3f50fd8e4d73759f10b0d4860b7",
+      "size": 158866
+    },
+    {
+      "path": "2025/06/seeded-bagel.jpg",
+      "sha256": "dfe89f1b3d83fede4756a01fd645f1390e6ecd9129551e6e0eff46a015b79a1f",
+      "size": 87595
+    },
+    {
+      "path": "2025/06/starter-jar.jpg",
+      "sha256": "cf37e704e869474c396eb7c39d020e75be77267a94264359cd9d77437ef7bf24",
+      "size": 182623
+    },
+    {
+      "path": "2025/09/team-ovens.jpg",
+      "sha256": "1a25574638304352318952409d8fd5f83d6dafc20a78af45eb07455903d24171",
+      "size": 111352
+    },
+    {
+      "path": "2025/12/map-pin.jpg",
+      "sha256": "0ae13869038b0a8b83614888cbaff5a422be0366d5d8e6b0c215aa8bcb0f05f6",
+      "size": 230137
+    },
+    {
+      "path": "2025/12/wedding-cake.jpg",
+      "sha256": "c2f54d82ea22839a151496f3b2b459fb51b834edb86a5e335eabcfd8e1d4bf41",
+      "size": 135109
+    }
+  ],
+  "url_hosts": {
+    "fonts.example.org": 2,
+    "shop.juniperlane.example.net": 412
+  },
+  "woocommerce": {
+    "order_counts": {
+      "wc-cancelled": 9,
+      "wc-completed": 1342,
+      "wc-failed": 4,
+      "wc-on-hold": 2,
+      "wc-pending": 3,
+      "wc-processing": 7,
+      "wc-refunded": 15
+    }
+  }
+}

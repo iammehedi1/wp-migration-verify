@@ -36,6 +36,10 @@ def _plural(n: int, word: str, plural: str | None = None) -> str:
     return f"{n:,} {word if n == 1 else (plural or word + 's')}"
 
 
+def _signed(n: int, word: str) -> str:
+    return f"{n:+,} {word if abs(n) == 1 else word + 's'}"
+
+
 def _skip(cid: str, title: str, why: str) -> Check:
     return {"id": cid, "title": title, "status": "skipped", "summary": why, "rows": []}
 
@@ -323,7 +327,7 @@ def woocommerce_orders(src: Manifest, tgt: Manifest, _: list[str]) -> Check:
     rows = _count_rows(s["order_counts"], t["order_counts"])
     bad = [r for r in rows if not r["match"]]
     summary = (
-        f"{len(bad)} of {len(rows)} order statuses differ ({sum(r['delta'] for r in bad):+,} orders)"
+        f"{len(bad)} of {len(rows)} order statuses differ ({_signed(sum(r['delta'] for r in bad), 'order')})"
         if bad
         else f"all {len(rows)} order statuses match ({sum(r['source'] for r in rows):,} orders)"
     )
@@ -377,7 +381,7 @@ def woocommerce_subscriptions(src: Manifest, tgt: Manifest, _: list[str]) -> Che
     if bad:
         return {"id": cid, "title": title, "status": "fail", "rows": rows,
                 "summary": f"{len(bad)} of {len(rows)} subscription statuses differ "
-                           f"({sum(r['delta'] for r in bad):+,} subscriptions)"}
+                           f"({_signed(sum(r['delta'] for r in bad), 'subscription')})"}
     return {"id": cid, "title": title, "status": "pass", "rows": rows,
             "summary": f"all {len(rows)} subscription statuses match ({sum(r['source'] for r in rows):,})"}
 
