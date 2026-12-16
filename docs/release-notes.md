@@ -1,5 +1,34 @@
 # Release notes
 
+## 0.2.0 (2026-12-16)
+
+Adds `scan-dump`, `crawl` and `check-value`, grows `compare` from 4 to 15 checks (manifest schema 2), redesigns the HTML report and the project page, and adds a CI migration lab between two WordPress containers. Full list in `CHANGELOG.md`.
+
+**Tested commit:** `01b33e6` (merge of `lab/migration` into `main`). The follow-up commit adds these notes and small page CSS fixes (line length, caption case, wordmark touch target); CI and Pages ran on it too.
+
+### Checks run locally (macOS, Python 3.15)
+
+- `.venv/bin/ruff check .`, `.venv/bin/mypy --strict src`: clean.
+- `.venv/bin/pytest -q`: 118 passed (serialized checker, URL encodings, dump parser, scan, compare, crawl against local servers on 127.0.0.1:10300-10399, CLI, browser entry points, site build, committed lab reports regenerate identically).
+- `shellcheck lab/*.sh`, `actionlint`, `php -l exporter/export-manifest.php`, PHPStan level 6 (`tools/phpstan`): clean.
+- `python scripts/build_site.py .tmp/site --pyodide <core tarball>` served on 127.0.0.1:10310; Playwright (Chromium) ran all three in-browser tools, checked 1440x900 and 390x844 (no horizontal scroll) and tabbed through the header.
+- Not run locally: the migration lab (no Docker here).
+
+### Checks run only in CI (GitHub Actions, ubuntu-latest)
+
+- CI: ruff, mypy, shellcheck, `php -l`, PHPStan, pytest on Python 3.10 and 3.13, site build. https://github.com/iammehedi1/wp-migration-verify/actions/runs/49845537681 (success)
+- Migration lab (`lab/run.sh`): WordPress 7.2, WooCommerce 11.3.2, PHP 8.3, MariaDB 11.4 in two containers; clean, naive `sed` and drift migrations; asserts every finding. https://github.com/iammehedi1/wp-migration-verify/actions/runs/49845537776 (success). Evidence on the page comes from run 49789509555 on the branch.
+
+### Publication
+
+- Pages deployed by https://github.com/iammehedi1/wp-migration-verify/actions/runs/49845538490 (success).
+
+### Verification of the published page
+
+- `curl -sSI` on the page, stylesheets, fonts, reports, evidence JSON, sample dump, package files and Pyodide files: all 200.
+- Playwright on https://iammehedi1.github.io/wp-migration-verify/: check-value, scan-dump (sample) and compare (lab manifests) each returned exit 1 as expected; no console errors; 390x844 has no horizontal scroll; skip link and nav reachable by Tab with a visible outline.
+- `impeccable detect` on the live page: line-length and all-caps caption findings fixed in the follow-up commit; the zone numbers beside detail headings are kept on purpose (they are the link targets from the check schedule).
+
 ## 0.1.0 (2026-12-09)
 
 First public release: read-only manifest comparer, manifest schema v1, three fictional fixtures, WP-CLI exporter, Pages preview.
