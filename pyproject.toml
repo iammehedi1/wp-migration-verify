@@ -21,6 +21,9 @@ wp-migration-verify = "wp_migration_verify.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+wp_migration_verify = ["py.typed", "assets/*.css", "assets/*.woff2", "assets/*.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
@@ -37,3 +40,4 @@ python_version = "3.10"
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/build_site.py" = ["E501"]  # HTML template strings
+"src/wp_migration_verify/render_html.py" = ["E501"]  # HTML template strings
