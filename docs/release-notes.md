@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+Fixes from the pre-release audit and their regression tests are listed under `Unreleased` in `CHANGELOG.md`. No release has been cut or CI run recorded for them yet.
+
 ## 0.2.0 (2026-12-16)
 
 Adds `scan-dump`, `crawl` and `check-value`, grows `compare` from 4 to 15 checks (manifest schema 2), redesigns the HTML report and the project page, and adds a CI migration lab between two WordPress containers. Full list in `CHANGELOG.md`.

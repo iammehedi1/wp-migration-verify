@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import zlib
 from typing import Any
 
 from . import __version__
@@ -140,8 +141,9 @@ def cmd_scan(args: argparse.Namespace) -> int:
             report = scan_dump(sys.stdin.buffer, "-", args.old_domain, args.prefix)
         else:
             report = scan_path(args.dump, args.old_domain, args.prefix)
-    except OSError as exc:
-        msg = "file not found" if isinstance(exc, FileNotFoundError) else f"cannot read ({exc.strerror or exc})"
+    except (OSError, EOFError, zlib.error) as exc:
+        msg = ("file not found" if isinstance(exc, FileNotFoundError)
+               else f"cannot read ({getattr(exc, 'strerror', None) or exc})")
         return _emit(input_error_report([{"label": "dump", "path": args.dump, "message": msg}], "scan-dump"),
                      args.format)
     if report["stats"]["rows"] == 0:  # type: ignore[index]
@@ -167,8 +169,8 @@ def cmd_crawl(args: argparse.Namespace) -> int:
 
 
 def cmd_check_value(args: argparse.Namespace) -> int:
-    from .phpserial import check, looks_serialized
-    data = sys.stdin.buffer.read().rstrip(b"\r\n")
+    from .phpserial import check, looks_serialized, trim
+    data = trim(sys.stdin.buffer.read())
     if not looks_serialized(data):
         result: dict[str, Any] = {"serialized": False, "valid": None, "bytes": len(data)}
         code = 2

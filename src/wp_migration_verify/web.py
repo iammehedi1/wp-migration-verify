@@ -9,11 +9,12 @@ from __future__ import annotations
 import gzip
 import hashlib
 import io
+import zlib
 from typing import Any
 
 from .compare import compare, input_error_report
 from .manifest import ManifestError, parse
-from .phpserial import check, looks_serialized
+from .phpserial import check, looks_serialized, trim
 from .render_html import render_body
 from .scan import scan_dump
 
@@ -33,7 +34,7 @@ def _out(report: dict[str, Any]) -> dict[str, Any]:
 
 def check_value(text: str) -> dict[str, Any]:
     """Same verdict as `wp-migration-verify check-value`; exit code 0 valid, 1 broken, 2 not serialized."""
-    data = text.rstrip("\r\n").encode("utf-8")
+    data = trim(text)
     if not looks_serialized(data):
         return {"exit_code": 2, "serialized": False, "bytes": len(data)}
     err = check(data)
@@ -55,7 +56,7 @@ def scan(data: Any, name: str, old_hosts: str) -> dict[str, Any]:
         fh = gzip.GzipFile(fileobj=fh)
     try:
         report = scan_dump(fh, name, _hosts(old_hosts))
-    except (OSError, EOFError) as exc:
+    except (OSError, EOFError, zlib.error) as exc:
         return _out(input_error_report([{"label": "dump", "path": name, "message": f"cannot read ({exc})"}], "scan-dump"))
     if report["stats"]["rows"] == 0:  # type: ignore[index]
         return _out(input_error_report([{"label": "dump", "path": name,

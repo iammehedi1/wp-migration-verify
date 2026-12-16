@@ -7,7 +7,7 @@
 #          serialized PHP), then imported
 #   drift  the clean migration, then the mistakes incomplete migrations make (lab/drift.php)
 #
-# Needs Docker Compose; runs in GitHub Actions (.github/workflows/ci.yml, job "migration-lab").
+# Needs Docker Compose; runs in GitHub Actions (.github/workflows/lab.yml).
 # Writes manifests, dumps, reports and logs to .tmp/lab/. Never point this at a real site.
 set -euo pipefail
 

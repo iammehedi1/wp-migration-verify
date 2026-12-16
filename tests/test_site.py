@@ -1,3 +1,4 @@
+import gzip
 import json
 import re
 import subprocess
@@ -21,6 +22,9 @@ def test_site_links_resolve_under_subpath(tmp_path):
     missing = [r for r in local if r != "./" and not (out / r).is_file()]
     assert missing == []
     assert "Differences found" in html and "DECLARED 65 BYTES" in html
+    source_manifest = json.loads((ROOT / "evidence" / "migration-lab" / "source.json").read_text())
+    tables = len(source_manifest["database"]["tables"])
+    assert f"{tables} tables" in html and "25 tables" not in html
     for name in json.loads((out / "py" / "files.json").read_text()):
         assert (out / "py" / "wp_migration_verify" / name).is_file()
     # without --pyodide the lab says so instead of failing silently
@@ -31,9 +35,16 @@ def test_web_entry_points_match_cli_verdicts():
     assert web.check_value('s:3:"abcd";')["exit_code"] == 1
     assert web.check_value('s:4:"abcd";')["exit_code"] == 0
     assert web.check_value("plain text")["exit_code"] == 2
+    trimmed = web.check_value('  a:1:{s:1:"a";s:3:"abcd";}')
+    assert trimmed["exit_code"] == 1 and trimmed["error"]["offset"] == 13
+    assert trimmed["before"] == 'a:1:{s:1:"a";'
     dump = (ROOT / "tests" / "data" / "dumps" / "naive-replace.sql").read_bytes()
     assert web.scan(dump, "naive.sql", "old-shop.example.test")["exit_code"] == 1
     assert web.scan(b"hello", "x.sql", "")["exit_code"] == 2
+    good = gzip.compress(dump, mtime=0)
+    corrupt = good[:10] + b"\xff\xff\xff\xff" + good[-8:]
+    bad = web.scan(corrupt, "bad.sql.gz", "")
+    assert bad["exit_code"] == 2 and bad["result"] == "input_error"
     ev = ROOT / "evidence" / "migration-lab"
     src = (ev / "source.json").read_bytes()
     r = web.compare_manifests(src, "source.json", (ev / "target-naive.json").read_bytes(), "target-naive.json")

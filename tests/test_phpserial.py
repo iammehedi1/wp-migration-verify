@@ -36,6 +36,8 @@ CASES = {
     "a:1:{N;i:1;}": False, "a:2:{i:0;i:5;i:1;R:2;}": True, "a:2:{i:0;i:5;i:1;r:2;}": False,
     'a:2:{i:0;O:1:"A":0:{}i:1;r:2;}': True, "a:1:{i:0;R:1;}": True, "a:1:{i:0;R:0;}": False,
     'C:1:"A":3:{abc}': True, 'S:1:"\\61";': True, "a:1:{i:0;i:1;": False, "i:1": False,
+    'E:3:"A:B";': True, 'E:1:"A";': False, 'E:2:"A:";': False, 'E:4:"A::B";': False,
+    'E:4:"A:B:";': False,
     "a:0:{}trailing": True, "  i:1;\n": True, "a:-1:{}": False, "": False,
 }
 
@@ -54,6 +56,18 @@ def test_deep_nesting_does_not_blow_the_stack():
     deep = b"a:1:{i:0;" * 3000 + b"N;" + b"}" * 3000
     assert check(deep) is None
     assert "nesting" in check(b"a:1:{i:0;" * 5000 + b"N;" + b"}" * 5000).message
+
+
+def test_depth_limit_matches_php_at_4096_levels():
+    assert check(b"a:1:{i:0;" * 4096 + b"N;" + b"}" * 4096) is None
+    err = check(b"a:1:{i:0;" * 4097 + b"N;" + b"}" * 4097)
+    assert err is not None and "nesting" in err.message
+    assert check(b"a:1:{i:0;" * 4095 + b"a:0:{}" + b"}" * 4095) is None
+    assert check(b"a:1:{i:0;" * 4096 + b"a:0:{}" + b"}" * 4096) is None
+    err = check(b"a:1:{i:0;" * 4097 + b"a:0:{}" + b"}" * 4097)
+    assert err is not None and "nesting" in err.message
+    assert check(b"a:1:{i:0;" * 4096 + b'O:1:"A":0:{}' + b"}" * 4096) is not None
+    assert check(b"a:1:{i:0;" * 4096 + b'C:1:"A":3:{abc}' + b"}" * 4096) is None
 
 
 def test_error_offset_points_at_the_broken_string():

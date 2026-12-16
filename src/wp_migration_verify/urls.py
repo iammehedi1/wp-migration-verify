@@ -24,7 +24,10 @@ SCHEME_URL = re.compile(rb"(?i)https?(?::/{2}|:(?:\\+/){2}|%3a%2f%2f)([a-z0-9](?
 
 def host_pattern(hosts: list[str]) -> re.Pattern[bytes]:
     """Occurrences of any of ``hosts`` or a subdomain of one. Each occurrence matches once."""
-    alts = b"|".join(re.escape(h.lower().encode()) for h in sorted(set(hosts), key=len, reverse=True))
+    cleaned = sorted({h.strip().lower() for h in hosts if h and h.strip()}, key=len, reverse=True)
+    if not cleaned:
+        return re.compile(rb"(?!)")
+    alts = b"|".join(re.escape(h.encode()) for h in cleaned)
     return re.compile(rb"(?i)(?:(?<=%2f|%40)|(?<![a-z0-9.-]))((?:[a-z0-9-]+\.)*(?:" + alts + rb"))(?![a-z0-9-]|\.[a-z0-9])")
 
 

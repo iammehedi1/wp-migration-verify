@@ -88,3 +88,27 @@ def test_validator_agrees_with_php_unserialize():
     disagree = [(c, p) for c, p, o in zip(corpus, php, ours, strict=False) if p != o]
     assert not disagree, f"{len(disagree)} of {len(corpus)} disagree, first: {disagree[:3]}"
     assert sum(php) > 1500 and len(corpus) - sum(php) > 1000  # both outcomes well represented
+
+
+@pytest.mark.skipif(PHP is None, reason="php not on PATH (CI always has it)")
+def test_depth_boundary_agrees_with_php_unserialize():
+    def nested(depth, tail):
+        return b"a:1:{i:0;" * (depth - 1) + tail + b"}" * (depth - 1)
+
+    cases = [
+        b"a:1:{i:0;" * 4096 + b"N;" + b"}" * 4096,
+        b"a:1:{i:0;" * 4097 + b"N;" + b"}" * 4097,
+        nested(4097, b"a:0:{}"),
+        nested(4098, b"a:0:{}"),
+        nested(4099, b"a:0:{}"),
+        nested(4097, b'O:1:"A":0:{}'),
+        nested(4097, b'C:1:"A":0:{}'),
+        nested(4097, b'C:1:"A":3:{abc}'),
+        nested(4098, b'C:1:"A":3:{abc}'),
+    ]
+    stdin = json.dumps([base64.b64encode(c).decode() for c in cases])
+    res = subprocess.run([PHP, "-d", "error_reporting=0", "-r", ORACLE], input=stdin,
+                         capture_output=True, text=True, check=True)
+    php = json.loads(res.stdout)
+    ours = [int(check(c) is None) for c in cases]
+    assert ours == php == [1, 0, 1, 0, 0, 0, 1, 1, 0]

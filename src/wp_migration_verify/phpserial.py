@@ -52,9 +52,15 @@ class _Fail(Exception):
         self.err = err
 
 
+def trim(value: bytes | str) -> bytes:
+    """Strip the characters PHP trim() removes before unserialize()."""
+    data = value.encode("utf-8") if isinstance(value, str) else value
+    return data.strip(_PHP_TRIM)
+
+
 def looks_serialized(data: bytes) -> bool:
     """Port of WordPress is_serialized($data, strict = true): would maybe_unserialize() try it?"""
-    d = data.strip(_PHP_TRIM)
+    d = trim(data)
     if d == b"N;":
         return True
     if len(d) < 4 or d[1:2] != b":" or d[-1:] not in (b";", b"}"):
@@ -203,8 +209,6 @@ class _Checker:
 
     def value(self, depth: int) -> tuple[int, bool] | None:
         """Parse one value. Returns (member count, is object) when it opens a container."""
-        if depth >= MAX_DEPTH:
-            raise self.fail(f"nesting deeper than {MAX_DEPTH} levels")
         d, p = self.d, self.pos
         if d.startswith(b"N;", p):
             self.pos += 2
@@ -249,10 +253,14 @@ class _Checker:
             return None  # references do not take a slot of their own
         elif t == b"a":
             n = self.uint()
+            if depth > MAX_DEPTH or (depth >= MAX_DEPTH and n > 0):
+                raise self.fail(f"nesting deeper than {MAX_DEPTH} levels", offset=p)
             self.expect(b":{")
             self.slots.append(False)
             return n, False
         elif t == b"O":
+            if depth >= MAX_DEPTH:
+                raise self.fail(f"nesting deeper than {MAX_DEPTH} levels", offset=p)
             self.class_name()
             self.expect(b":")
             n = self.uint()
@@ -260,6 +268,8 @@ class _Checker:
             self.slots.append(True)
             return n, True
         elif t == b"C":
+            if depth > MAX_DEPTH:
+                raise self.fail(f"nesting deeper than {MAX_DEPTH} levels", offset=p)
             self.class_name()
             self.expect(b":")
             n = self.uint()
@@ -271,8 +281,13 @@ class _Checker:
             return None
         elif t == b"E":
             # Enums need the class at unserialize time; only the structure is checked here.
-            self.bytes_string("enum name")
+            at = self.pos - 2
+            start = self.bytes_string("enum name")
+            name = self.d[start:self.pos - 1]
             self.expect(b";")
+            class_part, sep, case_part = name.partition(b":")
+            if not sep or not class_part or not case_part or b":" in case_part:
+                raise self.fail("enum value must be written as Class:Case", offset=at)
         else:
             raise self.fail(f"unknown type {t.decode('latin-1')!r}")
         self.slots.append(False)
@@ -293,8 +308,7 @@ class _Checker:
 
 def check(value: bytes | str) -> SerialError | None:
     """Return None when PHP would unserialize ``value`` (after WordPress's trim), else why not."""
-    data = value.encode("utf-8") if isinstance(value, str) else value
-    return _Checker(data.strip(_PHP_TRIM)).run()
+    return _Checker(trim(value)).run()
 
 
 def dumps(value: object) -> bytes:

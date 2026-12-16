@@ -259,7 +259,7 @@ wp-migration-verify crawl https://old.example.com https://new.example.com \\
     <li>The exporter passes PHPStan level 6 with WordPress, WooCommerce and WP-CLI stubs, and <code>php -l</code>.</li>
     <li>The migration lab above runs on every change to the lab or exporter: real containers, real WP-CLI, fictional data.</li>
     <li>Subscriptions in the lab are simulated rows in the WooCommerce orders table; the Subscriptions plugin itself was not installed.</li>
-    <li>Not tested: multisite networks, MySQL 5.7, object-storage uploads (S3 offload), sites larger than the lab's 25 tables.</li>
+    <li>Not tested: multisite networks, MySQL 5.7, object-storage uploads (S3 offload), sites larger than the lab's 53 tables.</li>
   </ul>
 </section>
 </main>

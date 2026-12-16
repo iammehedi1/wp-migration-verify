@@ -29,26 +29,38 @@ const WPMV_EXPORTER_VERSION = '0.2.0';
 const WPMV_BATCH            = 100;
 const WPMV_MAX_LISTED       = 500;
 
-/** @var array<int, string>|null $args WP-CLI passes positional arguments to eval-file in $args. */
-$wpmv_opts = array(
-	'old-host'    => array(),
-	'hash-sample' => 1,
-);
-foreach ( $args ?? array() as $wpmv_arg ) {
-	$wpmv_kv = explode( '=', (string) $wpmv_arg, 2 );
-	if ( 2 !== count( $wpmv_kv ) || ! array_key_exists( $wpmv_kv[0], $wpmv_opts ) ) {
-		fwrite( STDERR, "Unknown argument '{$wpmv_arg}'. Use old-host=HOST or hash-sample=N.\n" );
-		exit( 2 );
+/**
+ * @param array<int, string>|null $args
+ * @return array{'old-host': array<int, string>, 'hash-sample': int}
+ */
+function wpmv_options( ?array $args ): array {
+	$opts = array(
+		'old-host'    => array(),
+		'hash-sample' => 1,
+	);
+	foreach ( $args ?? array() as $wpmv_arg ) {
+		$wpmv_kv = explode( '=', (string) $wpmv_arg, 2 );
+		if ( 2 !== count( $wpmv_kv ) || ! array_key_exists( $wpmv_kv[0], $opts ) ) {
+			fwrite( STDERR, "Unknown argument '{$wpmv_arg}'. Use old-host=HOST or hash-sample=N.\n" );
+			exit( 2 );
+		}
+		if ( 'old-host' === $wpmv_kv[0] ) {
+			$host = strtolower( trim( $wpmv_kv[1] ) );
+			if ( '' !== $host ) {
+				$opts['old-host'][] = $host;
+			}
+		} elseif ( ! ctype_digit( $wpmv_kv[1] ) || (int) $wpmv_kv[1] < 1 ) {
+			fwrite( STDERR, "hash-sample must be a positive integer.\n" );
+			exit( 2 );
+		} else {
+			$opts['hash-sample'] = (int) $wpmv_kv[1];
+		}
 	}
-	if ( 'old-host' === $wpmv_kv[0] ) {
-		$wpmv_opts['old-host'][] = strtolower( trim( $wpmv_kv[1] ) );
-	} elseif ( ! ctype_digit( $wpmv_kv[1] ) || (int) $wpmv_kv[1] < 1 ) {
-		fwrite( STDERR, "hash-sample must be a positive integer.\n" );
-		exit( 2 );
-	} else {
-		$wpmv_opts['hash-sample'] = (int) $wpmv_kv[1];
-	}
+	return $opts;
 }
+
+/** @var array<int, string>|null $args WP-CLI passes positional arguments to eval-file in $args. */
+$wpmv_opts = wpmv_options( $args ?? null );
 
 /**
  * Same patterns as src/wp_migration_verify/urls.py (a differential test runs both).
@@ -68,6 +80,7 @@ function wpmv_scheme_hosts( string $value ): array {
 
 /** @param array<int, string> $hosts */
 function wpmv_host_pattern( array $hosts ): ?string {
+	$hosts = array_values( array_filter( $hosts, function ( $h ) { return '' !== trim( $h ); } ) );
 	if ( ! $hosts ) {
 		return null;
 	}

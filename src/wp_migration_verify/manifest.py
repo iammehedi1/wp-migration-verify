@@ -34,6 +34,15 @@ def _is_count(v: object) -> bool:
     return isinstance(v, int) and not isinstance(v, bool) and v >= 0
 
 
+def _is_url_with_host(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        return bool(urlsplit(value).hostname)
+    except ValueError:
+        return False
+
+
 def _count_map(value: object, where: str, problems: list[str]) -> None:
     if not isinstance(value, dict):
         problems.append(f"{where} must be an object of name -> count")
@@ -72,8 +81,15 @@ def _site(data: Manifest, problems: list[str]) -> None:
     site = data.get("site")
     if not isinstance(site, dict) or not isinstance(site.get("home_url"), str):
         problems.append('"site.home_url" is required')
-    elif not urlsplit(site["home_url"]).hostname:
+    elif not _is_url_with_host(site["home_url"]):
         problems.append('"site.home_url" must be an absolute URL with a host')
+    if isinstance(site, dict):
+        siteurl = site.get("siteurl")
+        if siteurl is not None:
+            if not isinstance(siteurl, str):
+                problems.append('"site.siteurl" must be a string')
+            elif not _is_url_with_host(siteurl):
+                problems.append('"site.siteurl" must be an absolute URL with a host')
 
 
 def _woo(data: Manifest, problems: list[str]) -> None:
@@ -94,28 +110,32 @@ def _woo(data: Manifest, problems: list[str]) -> None:
         if not isinstance(hpos, dict) or not isinstance(hpos.get("enabled"), bool):
             problems.append('"woocommerce.hpos.enabled" must be true or false')
         else:
+            if "sync" in hpos and hpos["sync"] is not None and not isinstance(hpos["sync"], bool):
+                problems.append('"woocommerce.hpos.sync" must be true or false')
             for k in ("orders_table", "legacy_posts", "placeholders", "missing_in_posts", "missing_in_orders_table"):
                 if k in hpos and hpos[k] is not None and not _is_count(hpos[k]):
                     problems.append(f"woocommerce.hpos.{k} must be a non-negative integer or null")
 
 
-def _v2_sections(data: Manifest, problems: list[str]) -> None:
-    media = data.get("media")
+def _media_v2(media: object, problems: list[str]) -> None:
     if not isinstance(media, dict):
         problems.append('"media" must be an object with "files"')
-    else:
-        if not isinstance(media.get("hash_sample"), int) or isinstance(media.get("hash_sample"), bool) \
-                or media["hash_sample"] < 1:
-            problems.append('"media.hash_sample" must be a positive integer (1 = every file hashed)')
-        _media_files(media.get("files"), "media.files", problems, hashes_required=False)
-        missing = media.get("attachments_missing")
-        if missing is not None and (not isinstance(missing, list) or not all(isinstance(m, str) for m in missing)):
-            problems.append('"media.attachments_missing" must be a list of paths')
-    _count_map(data.get("url_hosts", {}), "url_hosts", problems)
+        return
+    if not isinstance(media.get("hash_sample"), int) or isinstance(media.get("hash_sample"), bool) \
+            or media["hash_sample"] < 1:
+        problems.append('"media.hash_sample" must be a positive integer (1 = every file hashed)')
+    _media_files(media.get("files"), "media.files", problems, hashes_required=False)
+    missing = media.get("attachments_missing")
+    if missing is not None and (not isinstance(missing, list) or not all(isinstance(m, str) for m in missing)):
+        problems.append('"media.attachments_missing" must be a list of paths')
+
+
+def _optional_sections(data: Manifest, problems: list[str]) -> None:
     refs = data.get("url_refs")
     if refs is not None and (not isinstance(refs, list) or not all(
             isinstance(r, dict) and isinstance(r.get("host"), str) and isinstance(r.get("location"), str)
-            and isinstance(r.get("encoding"), str) and _is_count(r.get("count")) for r in refs)):
+            and isinstance(r.get("encoding"), str) and isinstance(r.get("key", ""), str)
+            and _is_count(r.get("count")) for r in refs)):
         problems.append('"url_refs" must be a list of {location, key, host, encoding, count}')
     ser = data.get("serialized")
     if ser is not None:
@@ -125,22 +145,50 @@ def _v2_sections(data: Manifest, problems: list[str]) -> None:
             for i, b in enumerate(ser["broken"]):
                 if not isinstance(b, dict) or not isinstance(b.get("location"), str):
                     problems.append(f"serialized.broken[{i}].location is required")
+                    continue
+                err = b.get("error")
+                if err is not None and not isinstance(err, dict):
+                    problems.append(f"serialized.broken[{i}].error must be an object")
+                elif isinstance(err, dict):
+                    if "message" in err and not isinstance(err["message"], str):
+                        problems.append(f"serialized.broken[{i}].error.message must be a string")
+                    for key in ("offset", "declared", "actual"):
+                        val = err.get(key)
+                        if val is not None and not _is_count(val):
+                            problems.append(f"serialized.broken[{i}].error.{key} must be a non-negative integer")
+                    delta = err.get("delta")
+                    if delta is not None and (not isinstance(delta, int) or isinstance(delta, bool)):
+                        problems.append(f"serialized.broken[{i}].error.delta must be an integer")
+                hosts = b.get("hosts")
+                if hosts is not None and (not isinstance(hosts, list) or not all(isinstance(h, str) for h in hosts)):
+                    problems.append(f"serialized.broken[{i}].hosts must be a list of strings")
     db = data.get("database")
     if db is not None:
         if not isinstance(db, dict) or not isinstance(db.get("tables"), dict):
             problems.append('"database.tables" must be an object')
         else:
+            for key in ("charset", "collate"):
+                val = db.get(key)
+                if val is not None and not isinstance(val, str):
+                    problems.append(f'"database.{key}" must be a string or null')
             for name, t in db["tables"].items():
-                if not isinstance(t, dict) or ("rows" in t and t["rows"] is not None and not _is_count(t["rows"])):
+                if not isinstance(t, dict):
                     problems.append(f"database.tables.{name} must be an object with integer rows")
+                    continue
+                if "rows" in t and t["rows"] is not None and not _is_count(t["rows"]):
+                    problems.append(f"database.tables.{name} must be an object with integer rows")
+                for key in ("engine", "collation"):
+                    val = t.get(key)
+                    if val is not None and not isinstance(val, str):
+                        problems.append(f"database.tables.{name}.{key} must be a string or null")
     if data.get("mojibake") is not None:
         _count_map(data["mojibake"], "mojibake", problems)
     scan = data.get("url_scan")
-    if scan is not None and (not isinstance(scan, dict) or not isinstance(scan.get("old_hosts"), list)):
-        problems.append('"url_scan.old_hosts" must be a list of hosts')
-    for key in ("settings",):
-        if data.get(key) is not None:
-            _str_map(data[key], key, problems)
+    if "url_scan" in data and (not isinstance(scan, dict) or not isinstance(scan.get("old_hosts"), list)
+                               or not all(isinstance(h, str) for h in scan["old_hosts"])):
+        problems.append('"url_scan" must be an object with an "old_hosts" list of hosts')
+    if data.get("settings") is not None:
+        _str_map(data["settings"], "settings", problems)
     users = data.get("users")
     if users is not None:
         if not isinstance(users, dict) or not _is_count(users.get("total")):
@@ -161,6 +209,9 @@ def _v2_sections(data: Manifest, problems: list[str]) -> None:
             for k in ("active", "mu"):
                 if plugins.get(k) is not None:
                     _str_map(plugins[k], f"plugins.{k}", problems)
+            dropins = plugins.get("dropins")
+            if dropins is not None and (not isinstance(dropins, list) or not all(isinstance(d, str) for d in dropins)):
+                problems.append('"plugins.dropins" must be a list of strings')
     theme = data.get("theme")
     if theme is not None:
         _str_map(theme, "theme", problems)
@@ -174,7 +225,7 @@ def validate(data: object) -> list[str]:
     if data.get("schema") != SCHEMA_ID:
         problems.append(f'"schema" must be "{SCHEMA_ID}"')
     version = data.get("schema_version")
-    if version not in SUPPORTED_VERSIONS:
+    if isinstance(version, bool) or not isinstance(version, int) or version not in SUPPORTED_VERSIONS:
         problems.append(
             f'unsupported "schema_version" {version!r}; supported: '
             + ", ".join(str(v) for v in SUPPORTED_VERSIONS)
@@ -186,7 +237,9 @@ def validate(data: object) -> list[str]:
         _media_files(data.get("media"), "media", problems, hashes_required=True)
         _count_map(data.get("url_hosts"), "url_hosts", problems)
     else:
-        _v2_sections(data, problems)
+        _media_v2(data.get("media"), problems)
+        _count_map(data.get("url_hosts", {}), "url_hosts", problems)
+    _optional_sections(data, problems)
     _woo(data, problems)
     return problems
 
@@ -221,6 +274,10 @@ def parse(raw: bytes, path: str, label: str) -> Manifest:
         raise ManifestError(label, path, "not UTF-8 text") from None
     except json.JSONDecodeError as exc:
         raise ManifestError(label, path, f"invalid JSON at line {exc.lineno} column {exc.colno}: {exc.msg}") from None
+    except RecursionError:
+        raise ManifestError(label, path, "JSON nesting is too deep") from None
+    except ValueError as exc:  # e.g. an integer literal over Python's digit limit
+        raise ManifestError(label, path, f"invalid JSON: {exc}") from None
     problems = validate(data)
     if problems:
         raise ManifestError(label, path, "schema check failed: " + "; ".join(problems))

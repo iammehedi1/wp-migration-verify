@@ -76,6 +76,7 @@ def test_malformed_statement_is_skipped_with_line_number_and_scan_continues():
 def test_truncated_dump_is_reported():
     sql = b"INSERT INTO `wp_options` VALUES (1,'a','b'),(2,'c','unterminated\n"
     c = checks(scan_dump(io.BytesIO(sql), "-", []))
+    assert c["dump_parse"]["status"] == "fail" and "truncated" in c["dump_parse"]["summary"]
     assert "never ended" in c["dump_parse"]["rows"][0]["message"]
 
 
@@ -115,3 +116,106 @@ def test_large_dump_streams_in_bounded_memory(tmp_path):
     assert r["stats"]["rows"] == 20000 and r["stats"]["serialized_values"] == 20000
     assert checks(r)["serialized_integrity"]["total"] == 20000  # s:22 but the URL is 29 bytes
     assert len(checks(r)["serialized_integrity"]["rows"]) == 200  # listing is capped
+
+
+def test_one_line_create_table_does_not_hide_following_inserts():
+    sql = (b"CREATE TABLE `wp_options` (`option_id` bigint, `option_name` varchar(191), "
+           b"`option_value` longtext);\n"
+           b"INSERT INTO `wp_options` VALUES (1,'widget_text','s:3:\"abcd\";');\n")
+    r = scan_dump(io.BytesIO(sql), "-", [], prefix="wp_")
+    c = checks(r)
+    assert r["stats"]["rows"] == 1
+    row = c["serialized_integrity"]["rows"][0]
+    assert row["location"] == "options.option_value" and row["key"] == "widget_text"
+
+
+def test_create_table_with_parenthesized_types_on_a_continued_line():
+    sql = (b"CREATE TABLE `wp_options` (`option_id` bigint(20), `option_name` varchar(191),\n"
+           b"  `option_value` longtext);\n"
+           b"INSERT INTO `wp_options` VALUES (1,'widget_text','s:3:\"abcd\";');\n")
+    r = scan_dump(io.BytesIO(sql), "-", [], prefix="wp_")
+    c = checks(r)
+    assert r["stats"]["rows"] == 1
+    row = c["serialized_integrity"]["rows"][0]
+    assert row["location"] == "options.option_value" and row["key"] == "widget_text"
+
+
+def test_create_table_with_multiple_columns_on_a_continued_line():
+    sql = (b"CREATE TABLE `wp_options` (\n"
+           b"  `option_id` bigint, `option_name` varchar(191), `option_value` longtext);\n"
+           b"INSERT INTO `wp_options` VALUES (1,'widget_text','s:3:\"abcd\";');\n")
+    r = scan_dump(io.BytesIO(sql), "-", [], prefix="wp_")
+    c = checks(r)
+    assert r["stats"]["rows"] == 1
+    row = c["serialized_integrity"]["rows"][0]
+    assert row["location"] == "options.option_value" and row["key"] == "widget_text"
+
+
+def test_truncated_insert_header_and_partial_values_are_reported():
+    cases = [
+        b"INSERT INTO `wp_options` VALUES (1,'a','b');\nINSERT INTO `wp_options` (`option_id`,",
+        b"INSERT INTO `wp_options` VALUES (1,'a','b');\nINSERT INTO `wp_options` VALUES (2,'c',NU",
+        b"INSERT INTO `wp_options` VALUES (1,'a','b');\nINSERT INTO `wp_options` VALUES (2,'c',_bin",
+    ]
+    for sql in cases:
+        r = scan_dump(io.BytesIO(sql), "-", [])
+        c = checks(r)
+        assert r["stats"]["rows"] == 1
+        assert c["dump_parse"]["status"] == "fail"
+        assert "truncated" in c["dump_parse"]["summary"]
+
+
+def test_multiline_valid_insert_headers_are_not_truncated():
+    cases = [
+        (b"INSERT INTO `wp_options` VALUES (1,'a','b');\n"
+         b"INSERT INTO `wp_options` (`option_id`,\n `option_name`) VALUES (2,'c');\n"),
+        (b"INSERT INTO `wp_options` VALUES (1,'a','b');\n"
+         b"INSERT INTO `wp_options`\nVALUES (2,'c');\n"),
+    ]
+    for sql in cases:
+        r = scan_dump(io.BytesIO(sql), "-", [])
+        c = checks(r)
+        assert r["stats"]["rows"] == 1
+        assert c["dump_parse"]["status"] == "pass"
+
+
+def test_create_table_ignores_constraints_and_backticks_in_comments():
+    sql = (
+        b"CREATE TABLE `wp_options` (\n"
+        b"  `option_id` bigint,\n"
+        b"  `option_name` varchar(191),\n"
+        b"  `note` varchar(50) COMMENT 'see (`note` text)',\n"
+        b"  `option_value` longtext CHECK (`option_value` IS NOT NULL),\n"
+        b"  PRIMARY KEY (`option_id`),\n"
+        b"  KEY `idx_name` (`option_name`),\n"
+        b"  CONSTRAINT `fk` FOREIGN KEY (`option_id`) REFERENCES `wp_posts` (`ID`)\n"
+        b");\n"
+        b"INSERT INTO `wp_options` VALUES (1,'widget_text','note','s:3:\"abcd\";');\n"
+    )
+    r = scan_dump(io.BytesIO(sql), "-", [], prefix="wp_")
+    row = checks(r)["serialized_integrity"]["rows"][0]
+    assert row["location"] == "options.option_value" and row["key"] == "widget_text"
+
+
+def test_corrupt_gzip_is_an_input_failure_not_a_traceback(tmp_path):
+    good = gzip.compress((DUMPS / "naive-replace.sql").read_bytes(), mtime=0)
+    corrupt = [
+        good[:len(good) // 2],
+        good[:10] + b"\xff\xff\xff\xff" + good[-8:],
+    ]
+    for i, data in enumerate(corrupt):
+        p = tmp_path / f"bad{i}.sql.gz"
+        p.write_bytes(data)
+        code, out, _ = run("scan-dump", p, "--json")
+        report = json.loads(out)
+        assert code == 2 and report["result"] == "input_error"
+        assert "cannot read" in report["errors"][0]["message"]
+
+
+def test_blank_old_domain_is_ignored(tmp_path):
+    code, out, _ = run("scan-dump", DUMPS / "source.sql", "--old-domain", "", "--json")
+    r = json.loads(out)
+    assert code == 0 and checks(r)["old_domain_urls"]["status"] == "skipped"
+    assert r["input"]["old_hosts"] == []
+    code, out, _ = run("scan-dump", DUMPS / "source.sql", "--old-domain", "  ", "--json")
+    assert code == 0 and json.loads(out)["input"]["old_hosts"] == []

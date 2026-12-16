@@ -17,7 +17,8 @@ from typing import BinaryIO
 _START = re.compile(rb"\s*(?:INSERT|REPLACE)(?:\s+(?:IGNORE|LOW_PRIORITY|DELAYED|HIGH_PRIORITY))*\s+INTO\s+"
                     rb"`?([^`\s(]+)`?\s*(?:\(([^)]*)\))?\s*VALUES\s*", re.I)
 _CREATE = re.compile(rb"\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([^`\s(]+)`?", re.I)
-_COLUMN = re.compile(rb"\s*`([^`]+)`\s+\w")
+_PARTIAL_START = re.compile(rb"\s*(?:INSERT|REPLACE)\b", re.I)
+_COLUMN = re.compile(rb"^[\s(]*`([^`]+)`\s+\w")
 _TOKEN = re.compile(rb"\s*(?:'((?:[^'\\]|\\.|'')*)'|(NULL)\b|(0x[0-9A-Fa-f]*)|"
                     rb"([-+]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?)|(_binary\s*|[(),;]))", re.S)
 _ESCAPES = {b"0": b"\x00", b"b": b"\x08", b"n": b"\n", b"r": b"\r", b"t": b"\t", b"Z": b"\x1a"}
@@ -55,6 +56,7 @@ class DumpStats:
     lines: int = 0
     statements: int = 0
     rows: int = 0
+    truncated: bool = False
     tables: dict[str, int] = field(default_factory=dict)
     warnings: list[dict[str, object]] = field(default_factory=list)
 
@@ -148,23 +150,105 @@ class _Insert:
         return row
 
 
+def _mask_sql(line: bytes) -> bytes:
+    """Blank quoted strings and comments so identifiers inside them are not parsed."""
+    out = bytearray(line)
+    n = len(out)
+    i = 0
+    while i < n:
+        c = out[i]
+        if c in (0x27, 0x22):
+            quote = c
+            out[i] = 0x20
+            i += 1
+            while i < n:
+                ch = out[i]
+                out[i] = 0x20
+                if ch == 0x5C and i + 1 < n:
+                    out[i + 1] = 0x20
+                    i += 2
+                    continue
+                if ch == quote:
+                    if i + 1 < n and out[i + 1] == quote:
+                        out[i + 1] = 0x20
+                        i += 2
+                        continue
+                    i += 1
+                    break
+                i += 1
+            continue
+        if c == 0x2D and i + 1 < n and out[i + 1] == 0x2D:
+            for j in range(i, n):
+                out[j] = 0x20
+            break
+        if c == 0x23:
+            for j in range(i, n):
+                out[j] = 0x20
+            break
+        if c == 0x2F and i + 1 < n and out[i + 1] == 0x2A:
+            out[i] = 0x20
+            out[i + 1] = 0x20
+            i += 2
+            while i < n:
+                if out[i] == 0x2A and i + 1 < n and out[i + 1] == 0x2F:
+                    out[i] = 0x20
+                    out[i + 1] = 0x20
+                    i += 2
+                    break
+                out[i] = 0x20
+                i += 1
+            continue
+        i += 1
+    return bytes(out)
+
+
+def _column_names(line: bytes) -> list[str]:
+    masked = _mask_sql(line)
+    segments: list[bytes] = []
+    depth = 0
+    start = 0
+    for i, ch in enumerate(masked):
+        if ch == 0x28:
+            depth += 1
+        elif ch == 0x29:
+            if depth:
+                depth -= 1
+        elif ch == 0x2C and depth == 0:
+            segments.append(masked[start:i])
+            start = i + 1
+    segments.append(masked[start:])
+    names: list[str] = []
+    for segment in segments:
+        stripped = segment.lstrip()
+        first = stripped.split(None, 1)[0].upper() if stripped else b""
+        if first in (b"CONSTRAINT", b"CHECK", b"KEY", b"PRIMARY", b"UNIQUE", b"INDEX", b"FOREIGN"):
+            continue
+        match = _COLUMN.match(stripped)
+        if match:
+            names.append(match.group(1).decode("utf-8", "replace"))
+    return names
+
+
 def iter_rows(fh: BinaryIO, stats: DumpStats, max_warnings: int = 50) -> Iterator[Row]:
     """Yield every row of every INSERT. Fills ``stats`` as it goes."""
     columns: dict[str, list[str]] = {}
     creating: str | None = None
     ins: _Insert | None = None
     skipping = False  # inside a statement we gave up on
+    partial_header = False
     for line_no, line in enumerate(fh, 1):
         stats.lines = line_no
+        ended = line.rstrip().endswith(b";")
+        if ended:
+            partial_header = False
         if skipping:
-            skipping = not line.rstrip().endswith(b";")
+            skipping = not ended
             continue
         if ins is None:
             if creating is not None:
-                cm = _COLUMN.match(line)
-                if cm:
-                    columns[creating].append(cm.group(1).decode("utf-8", "replace"))
-                elif line.lstrip().startswith(b")"):
+                columns[creating].extend(_column_names(line))
+                stripped = line.strip()
+                if stripped.startswith(b")") or stripped.endswith(b");"):
                     creating = None
                 continue
             if line[:1] in (b"-", b"/", b"\n", b"\r"):
@@ -173,10 +257,19 @@ def iter_rows(fh: BinaryIO, stats: DumpStats, max_warnings: int = 50) -> Iterato
             if cm:
                 creating = cm.group(1).decode("utf-8", "replace")
                 columns[creating] = []
+                rest = line[cm.end():].lstrip()
+                if rest.startswith(b"("):
+                    rest = rest[1:]
+                columns[creating].extend(_column_names(rest))
+                if rest.rstrip().endswith(b";"):
+                    creating = None
                 continue
             sm = _START.match(line)
             if not sm:
+                if _PARTIAL_START.match(line) and not ended:
+                    partial_header = True
                 continue
+            partial_header = False
             stats.statements += 1
             table = sm.group(1).decode("utf-8", "replace")
             cols = ([c.strip().strip(b"`").decode("utf-8", "replace") for c in sm.group(2).split(b",")]
@@ -199,7 +292,10 @@ def iter_rows(fh: BinaryIO, stats: DumpStats, max_warnings: int = 50) -> Iterato
         if ins.done:
             ins = None
     if ins is not None:
+        stats.truncated = True
         _warn(stats, ins.line, f"{ins.table}: statement never ended (truncated dump?)", max_warnings)
+    elif creating is not None or skipping or partial_header:
+        stats.truncated = True
 
 
 def _warn(stats: DumpStats, line: int, message: str, cap: int) -> None:

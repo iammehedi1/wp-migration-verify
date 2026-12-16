@@ -31,3 +31,9 @@ def test_overlapping_old_hosts_count_each_occurrence_once():
 def test_scheme_hosts_inventory():
     v = b'https://A.example/ http:\\/\\/b.example https%3a%2f%2fc.example //d.example'
     assert scheme_hosts(v) == {"a.example": 1, "b.example": 1, "c.example": 1}
+
+
+def test_empty_host_pattern_matches_nothing():
+    assert find_host_refs(b"abc, def;", host_pattern([])) == {}
+    assert find_host_refs(b"abc, def;", host_pattern([""])) == {}
+    assert find_host_refs(b"abc, def;", host_pattern(["   "])) == {}

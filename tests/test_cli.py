@@ -270,3 +270,81 @@ def test_compare_does_not_mutate_its_inputs():
     s0, t0 = copy.deepcopy(s), copy.deepcopy(t)
     compare(s, "s", ss, t, "t", ts, ["extra.example"], strict=True)
     assert s == s0 and t == t0
+
+
+@pytest.mark.parametrize("mutate, needle", [
+    (lambda d: d.update(schema_version=True), 'unsupported "schema_version" True'),
+    (lambda d: d.update(schema_version=1.0), 'unsupported "schema_version" 1.0'),
+    (lambda d: d["site"].update(siteurl=123), 'site.siteurl'),
+    (lambda d: d["site"].update(siteurl=""), 'site.siteurl'),
+    (lambda d: d["site"].update(home_url="http://[::1"), 'site.home_url'),
+    (lambda d: d["url_scan"].update(old_hosts=[1]), 'url_scan'),
+    (lambda d: d.update(url_scan=None), 'url_scan'),
+    (lambda d: d["url_refs"][0].update(key=1), 'url_refs'),
+    (lambda d: d["plugins"].update(dropins=5), 'plugins.dropins'),
+    (lambda d: d["database"]["tables"]["options"].update(collation=5),
+     'database.tables.options.collation'),
+    (lambda d: d["serialized"]["broken"][0].update(error="bad"), 'serialized.broken[0].error'),
+    (lambda d: d["serialized"]["broken"][0].update(hosts=[1]), 'serialized.broken[0].hosts'),
+    (lambda d: d["woocommerce"]["hpos"].update(sync="yes"), 'woocommerce.hpos.sync'),
+])
+def test_malformed_manifest_fields_are_input_failures(tmp_path, mutate, needle):
+    data = json.loads(DRIFT.read_text())
+    mutate(data)
+    code, _, err = run("compare", SOURCE, write(tmp_path, data))
+    assert code == 2 and needle in err
+
+
+@pytest.mark.parametrize("version", [True, 1.0])
+def test_v1_schema_version_must_be_an_integer(tmp_path, version):
+    data = json.loads((V1 / "target-match.json").read_text())
+    data["schema_version"] = version
+    code, _, err = run("compare", V1 / "source.json", write(tmp_path, data))
+    assert code == 2 and "unsupported" in err
+
+
+def test_manifest_parser_rejects_excessive_json_nesting(monkeypatch):
+    from wp_migration_verify import manifest
+
+    def too_deep(*_args, **_kwargs):
+        raise RecursionError("too deep")
+
+    monkeypatch.setattr(manifest.json, "loads", too_deep)
+    with pytest.raises(manifest.ManifestError) as exc:
+        manifest.parse(b"{}", "x.json", "target")
+    assert "nesting" in str(exc.value)
+
+
+
+def test_manifest_parser_rejects_integers_over_the_digit_limit():
+    from wp_migration_verify import manifest
+
+    with pytest.raises(manifest.ManifestError) as exc:
+        manifest.parse(b'{"schema_version": ' + b"9" * 5000 + b"}", "x.json", "target")
+    assert "invalid JSON" in str(exc.value)
+
+def test_check_value_trims_like_php_before_reporting_bytes_and_offset():
+    code, out, _ = run("check-value", stdin='  a:1:{s:1:"a";s:3:"abcd";}')
+    assert code == 1 and "broken at byte 13" in out
+    assert "  ...a:1:{s:1" in out
+    code, out, _ = run("check-value", stdin="  i:1;\n")
+    assert code == 0 and "4 bytes" in out
+
+
+def test_old_domain_check_ignores_the_new_target_host_under_the_old_host(tmp_path):
+    src = json.loads(SOURCE.read_text())
+    tgt = json.loads(MATCH.read_text())
+    src["site"]["home_url"] = src["site"]["siteurl"] = "https://old.example"
+    tgt["site"]["home_url"] = tgt["site"]["siteurl"] = "https://www.old.example"
+    tgt["url_scan"] = {"old_hosts": ["old.example"], "values_scanned": 10}
+    tgt["url_refs"] = [{"location": "posts.post_content", "key": "post", "host": "www.old.example",
+                        "encoding": "plain", "count": 3}]
+    tgt["url_hosts"] = {"www.old.example": 3}
+    code, out, _ = run("compare", write(tmp_path, src, "s.json"), write(tmp_path, tgt), "--json")
+    urls = checks_of(out)["old_domain_urls"]
+    assert code == 0 and urls["status"] == "pass" and urls["rows"] == []
+
+    tgt["url_scan"] = {"old_hosts": [], "values_scanned": 10}
+    code, out, _ = run("compare", write(tmp_path, src, "s.json"), write(tmp_path, tgt), "--json")
+    urls = checks_of(out)["old_domain_urls"]
+    assert code == 0 and urls["status"] == "pass" and urls["rows"] == []

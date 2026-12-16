@@ -50,7 +50,8 @@ def detect_prefix(tables: list[str]) -> str:
 def scan_dump(fh: BinaryIO, path: str, old_hosts: list[str], prefix: str | None = None) -> dict[str, object]:
     stats = DumpStats()
     reader = _HashingReader(fh)
-    pattern = host_pattern(old_hosts) if old_hosts else None
+    hosts = sorted({h.strip().lower() for h in old_hosts if h and h.strip()})
+    pattern = host_pattern(hosts) if hosts else None
     broken: list[dict[str, object]] = []
     broken_total = 0
     serialized = strings = 0
@@ -108,7 +109,7 @@ def scan_dump(fh: BinaryIO, path: str, old_hosts: list[str], prefix: str | None 
         key=lambda r: (str(r["location"]), str(r["key"]), str(r["host"]), str(r["encoding"])))
     checks = [
         _serialized_check(broken, broken_total, serialized),
-        _refs_check(ref_rows, old_hosts, guid_refs),
+        _refs_check(ref_rows, hosts, guid_refs),
         _mojibake_check(mojibake, strings, pfx),
         _parse_check(stats),
     ]
@@ -119,7 +120,7 @@ def scan_dump(fh: BinaryIO, path: str, old_hosts: list[str], prefix: str | None 
         "result": "differences" if failed else "match",
         "exit_code": 1 if failed else 0,
         "input": {"path": path, "sha256": reader.sha.hexdigest(), "bytes": reader.bytes, "table_prefix": pfx,
-                  "old_hosts": sorted({h.lower() for h in old_hosts})},
+                  "old_hosts": hosts},
         "stats": {"lines": stats.lines, "insert_statements": stats.statements, "rows": stats.rows,
                   "tables": len(stats.tables), "string_values": strings, "serialized_values": serialized},
         "totals": {s: sum(c["status"] == s for c in checks) for s in ("pass", "warn", "fail", "skipped")},
@@ -164,6 +165,8 @@ def _mojibake_check(counts: Counter[str], checked: int, pfx: str) -> dict[str, o
 
 def _parse_check(stats: DumpStats) -> dict[str, object]:
     base = {"id": "dump_parse", "title": "Dump parsing", "rows": stats.warnings}
+    if stats.truncated:
+        return {**base, "status": "fail", "summary": "dump is truncated: the last INSERT statement never ended"}
     if not stats.rows:
         return {**base, "status": "fail", "summary": f"no INSERT rows found in {stats.lines:,} lines"}
     if stats.warnings:

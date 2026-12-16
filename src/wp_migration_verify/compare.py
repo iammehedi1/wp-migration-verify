@@ -248,7 +248,9 @@ def mojibake(src: Manifest, tgt: Manifest, _: list[str]) -> Check:
     return {"id": cid, "title": title, "status": "pass", "rows": rows, "summary": "no double-encoded UTF-8 found"}
 
 
-def _is_old(host: str, old: set[str]) -> bool:
+def _is_old(host: str, old: set[str], target_host: str = "") -> bool:
+    if target_host and host == target_host:
+        return False
     return any(host == o or host.endswith("." + o) for o in old)
 
 
@@ -265,12 +267,13 @@ def old_domain_urls(src: Manifest, tgt: Manifest, extra_hosts: list[str]) -> Che
     if refs is not None and all(_is_old(o, scanned) for o in old):
         rows = sorted(({"location": r["location"], "key": r.get("key", ""), "host": r["host"],
                         "encoding": r["encoding"], "count": r["count"]}
-                       for r in refs if _is_old(r["host"].lower(), old)),
+                       for r in refs if _is_old(r["host"].lower(), old, target_host)),
                       key=lambda r: (r["location"], r["key"], r["host"], r["encoding"]))
         detail = "all encodings"
     else:
         rows = [{"location": "posts, postmeta, options", "key": "", "host": h.lower(), "encoding": "absolute URL",
-                 "count": n} for h, n in sorted(tgt.get("url_hosts", {}).items()) if n and _is_old(h.lower(), old)]
+                 "count": n} for h, n in sorted(tgt.get("url_hosts", {}).items())
+                if n and _is_old(h.lower(), old, target_host)]
         detail = "absolute URLs only; export the target with old-host=<host> to also scan bare and protocol-relative"
     total = sum(r["count"] for r in rows)
     if total:
