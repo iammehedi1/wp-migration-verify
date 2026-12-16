@@ -1,0 +1,13 @@
+parameters:
+    level: 6
+    paths:
+        - ../../exporter
+    scanFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+    bootstrapFiles:
+        - bootstrap.php
+    ignoreErrors:
+        # wp-admin/includes/plugin.php exists on every WordPress install, not in this repo.
+        - identifier: requireOnce.fileNotFound
